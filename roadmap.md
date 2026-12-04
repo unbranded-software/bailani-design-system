@@ -15,3 +15,5 @@
 - [x] Update signature exports to table-only HTML, add rendered copying, and validate public image folders
 - [x] Verify blocked export controls, all eight local preview images, and mobile layout; public export flow waits on hosting
 - [ ] Verify recipient-accessible images after a public website address is available (blocked: site unpublished and GitHub repository private)
+
+- [x] Move Composition to Overview and add patient-result and laboratory-readiness examples

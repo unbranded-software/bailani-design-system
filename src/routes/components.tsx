@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Check, Download, Plus, Search, ShieldCheck } from "lucide-react";
+import { Check, Download, Plus, Search } from "lucide-react";
 import {
   Accordion, Alert, Avatar, Badge, BrandLogo, Breadcrumb, Button, Card,
   CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Checkbox,
@@ -142,9 +142,7 @@ function ComponentsPage() {
             <Specimen label="Practice record path" className="min-h-32"><Breadcrumb items={[{ label: "Practices", href: "#practices" }, { label: "Arcadia Clinic", href: "#arcadia" }, { label: "Result BMT-1048" }]} /></Specimen>
           </ComponentSection>
 
-          <section className="border-t border-border pt-12"><p className="eyebrow text-steel">Composition</p><h2 className="type-h2 mt-3">A complete quality entry.</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Components become a coherent product pattern when spacing, hierarchy, and language work together.</p>
-            <Card className="mt-8 max-w-3xl"><CardHeader><div className="flex items-start justify-between gap-4"><div><CardTitle>New quality control record</CardTitle><CardDescription>Arcadia Specialist Clinic · Afinion 2</CardDescription></div><ShieldCheck className="size-6 text-steel" /></div></CardHeader><CardContent className="grid gap-5 sm:grid-cols-2"><Input label="Control lot" placeholder="e.g. QC-2026-041" required /><Select label="Control level" options={[{ value: "normal", label: "Normal" }, { value: "pathological", label: "Pathological" }]} /><div className="sm:col-span-2"><Textarea label="Observations" placeholder="Record anything relevant to this run" /></div><div className="sm:col-span-2"><Checkbox label="I confirm the control result has been reviewed" description="This confirmation is recorded in the quality log" /></div></CardContent><CardFooter className="justify-end"><Button variant="outline">Save draft</Button><Button rightIcon={<ArrowRight />}>Continue to review</Button></CardFooter></Card>
-          </section>
+
         </div>
       </div>
     </PageBody></ShowcaseShell>

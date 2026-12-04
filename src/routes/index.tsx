@@ -1,6 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Microscope, ShieldCheck, Stethoscope } from "lucide-react";
-import { Badge, BrandLogo, buttonVariants, Card, CardContent, Progress, Separator } from "@/index";
+import {
+  Accordion, Alert, Avatar, Badge, BrandLogo, Button, buttonVariants, Card,
+  CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Checkbox,
+  Input, Progress, Select, Separator, Switch, Tabs, Textarea,
+} from "@/index";
 import { PageBody, ShowcaseShell } from "@/showcase/ShowcaseShell";
 import { cn } from "@/lib/utils";
 
@@ -77,6 +81,48 @@ function OverviewPage() {
           <div className="grid gap-6 md:grid-cols-2">
             <div className="rounded-lg bg-primary p-8 text-primary-foreground"><p className="eyebrow opacity-75">Primary pairing</p><h3 className="type-h3 mt-4">Trust at the point of care</h3><p className="mt-3 text-sm leading-6 opacity-80">Primary foreground on primary background.</p></div>
             <div className="rounded-lg bg-secondary p-8 text-secondary-foreground"><p className="eyebrow text-steel">Secondary pairing</p><h3 className="type-h3 mt-4">Improved Patient Experience</h3><p className="mt-3 text-sm leading-6 opacity-80">Secondary foreground on secondary background.</p></div>
+          </div>
+        </section>
+          <section className="border-t border-border px-6 py-20 sm:px-10 lg:px-16 lg:py-24"><p className="eyebrow text-steel">Composition</p><h2 className="type-h2 mt-3">Care in practice.</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Quality control, patient results, and laboratory readiness brought together with clear hierarchy and purposeful detail.</p>
+            <div className="mt-10"><h3 className="eyebrow mb-4 text-steel">Quality control entry</h3><Card className="max-w-3xl"><CardHeader><div className="flex items-start justify-between gap-4"><div><CardTitle>New quality control record</CardTitle><CardDescription>Arcadia Specialist Clinic · Afinion 2</CardDescription></div><ShieldCheck className="size-6 text-steel" /></div></CardHeader><CardContent className="grid gap-5 sm:grid-cols-2"><Input label="Control lot" placeholder="e.g. QC-2026-041" required /><Select label="Control level" options={[{ value: "normal", label: "Normal" }, { value: "pathological", label: "Pathological" }]} /><div className="sm:col-span-2"><Textarea label="Observations" placeholder="Record anything relevant to this run" /></div><div className="sm:col-span-2"><Checkbox label="I confirm the control result has been reviewed" description="This confirmation is recorded in the quality log" /></div></CardContent><CardFooter className="justify-end"><Button variant="outline">Save draft</Button><Button rightIcon={<ArrowRight />}>Continue to review</Button></CardFooter></Card></div>
+          <div className="mt-12 grid items-start gap-8 xl:grid-cols-2">
+            <div className="min-w-0">
+              <h3 className="eyebrow mb-4 text-steel">Patient result review</h3>
+              <Card>
+                <CardHeader>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div><CardTitle>Near patient test result</CardTitle><CardDescription>Arcadia Specialist Clinic · BMT-1048</CardDescription></div>
+                    <Badge variant="success"><CheckCircle2 className="size-3.5" />Verified</Badge>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="mb-6 flex items-center gap-3"><Avatar alt="Dr Naledi Mokoena" /><div><p className="text-sm font-semibold">Dr Naledi Mokoena</p><p className="text-xs text-muted-foreground">Requesting clinician · Sample PT-1048</p></div></div>
+                  <Tabs items={[
+                    { value: "result", label: "Result", content: <div><p className="eyebrow text-steel">HbA1c · Whole blood</p><p className="type-h1 mt-3">6.4<span className="ml-2 text-lg font-sans text-muted-foreground">%</span></p><Separator className="my-5" /><dl className="grid grid-cols-2 gap-4"><div><dt className="text-xs text-muted-foreground">Analyzer</dt><dd className="font-medium">Afinion 2</dd></div><div><dt className="text-xs text-muted-foreground">Turnaround</dt><dd className="font-medium">11 minutes</dd></div></dl></div> },
+                    { value: "quality", label: "Quality", content: <Alert variant="success" title="Internal controls passed">Normal and pathological controls reviewed at 08:15. Lot QC-2026-041.</Alert> },
+                    { value: "record", label: "Record", content: <dl className="space-y-4"><div><dt className="text-xs text-muted-foreground">Sample received</dt><dd>4 December 2026 · 09:04</dd></div><div><dt className="text-xs text-muted-foreground">Result verified</dt><dd>4 December 2026 · 09:15</dd></div><div><dt className="text-xs text-muted-foreground">Reviewed by</dt><dd>Helen Bailanis Brown · Medical Technologist</dd></div></dl> },
+                  ]} />
+                </CardContent>
+                <CardFooter className="border-t border-border pt-5"><ShieldCheck className="size-4 shrink-0 text-steel" /><p className="text-xs text-muted-foreground">Clinical interpretation remains with the treating practitioner.</p></CardFooter>
+              </Card>
+            </div>
+            <div className="min-w-0">
+              <h3 className="eyebrow mb-4 text-steel">Laboratory readiness</h3>
+              <Card>
+                <CardHeader><div className="flex flex-wrap items-start justify-between gap-3"><div><CardTitle>Morning readiness review</CardTitle><CardDescription>Hatfield Family Practice · Testing room 02</CardDescription></div><Badge variant="warning">Review pending</Badge></div></CardHeader>
+                <CardContent className="space-y-6">
+                  <Progress label="Readiness checks" value={75} showValue />
+                  <Accordion defaultValue="analyzer" items={[
+                    { value: "analyzer", title: "Analyzer and quality control", content: <div className="space-y-3"><p>Analyzer identification and maintenance record checked.</p><Badge variant="success"><CheckCircle2 className="size-3.5" />Morning controls passed</Badge></div> },
+                    { value: "stock", title: "Consumables and storage", content: <dl className="space-y-3"><div><dt className="font-medium">Test cartridges</dt><dd>24 available · Lot AF-2026-118</dd></div><div><dt className="font-medium">Storage log</dt><dd>Reviewed by the practice team at 07:45.</dd></div></dl> },
+                    { value: "handover", title: "Team handover", content: <p>Confirm the afternoon testing cover and complete the shift handover record.</p> },
+                  ]} />
+                  <Alert variant="warning" title="Handover confirmation outstanding">The afternoon team’s handover record is awaiting review.</Alert>
+                  <Separator />
+                  <Switch label="Quality control reminders" description="Notify the practice team before the next control run" defaultChecked />
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </section>
       </PageBody>
