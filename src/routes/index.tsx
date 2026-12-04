@@ -45,7 +45,7 @@ function OverviewPage() {
                 <span>Cinzel + Montserrat</span><span>Light + dark</span><span>Accessible by default</span>
               </div>
             </div>
-            <Card className="w-full max-w-xl justify-self-center border-white/10 bg-white text-navy shadow-lg xl:justify-self-end">
+            <Card className="w-full max-w-xl justify-self-center shadow-lg xl:justify-self-end">
               <CardContent className="p-6 sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div><p className="eyebrow text-steel">Near patient testing</p><h2 className="mt-3 font-display text-2xl">Quality overview</h2></div>
