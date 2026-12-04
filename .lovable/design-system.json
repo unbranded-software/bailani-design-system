@@ -731,18 +731,24 @@
         {
           "name": "description",
           "type": "string"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "default": "md"
         }
       ],
-      "usage": "Use for independent choices and explicit review confirmations.",
+      "usage": "Use for independent choices and explicit review confirmations. Circular controls default to medium size with a prominent checkmark; use size sm or lg when the surrounding layout calls for a different scale.",
       "examples": [
         {
           "label": "Quality review",
-          "code": "\u003cCheckbox label=\"I reviewed the quality control record\" /\u003e"
+          "code": "\u003cCheckbox size=\"md\" label=\"I reviewed the quality control record\" /\u003e"
         }
       ],
       "antipatterns": [
         "Do not use for an immediate setting that needs a switch.",
-        "Do not use for mutually exclusive choices."
+        "Do not use for mutually exclusive choices.",
+        "Do not enable a disabled control for visual consistency; disabled controls retain the same shape and scale."
       ]
     },
     {
@@ -773,7 +779,7 @@
           "type": "function"
         }
       ],
-      "usage": "Use for a setting that takes effect immediately and has a clear on/off state.",
+      "usage": "Use for a setting that takes effect immediately and has a clear on/off state. The thumb stays within its track, moving left when off and right when on; disabled switches preserve the same geometry without accepting changes.",
       "examples": [
         {
           "label": "Reminders",
@@ -782,7 +788,8 @@
       ],
       "antipatterns": [
         "Do not use when a separate save action is required.",
-        "Do not leave the setting without a visible label."
+        "Do not leave the setting without a visible label.",
+        "Do not override thumb position with custom translation or allow disabled switches to change state."
       ]
     },
     {

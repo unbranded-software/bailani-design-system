@@ -19,3 +19,4 @@
 - [x] Move Composition to Overview and add patient-result and laboratory-readiness examples
 
 - [x] Enrich Overview with contextual typography, editorial quotations, inline styles, and curated icons
+- [x] Enlarge circular checkboxes, fix switch thumb movement, and verify consistent disabled states in both themes
