@@ -2,7 +2,7 @@
   "meta": {
     "name": "Bailani Design System",
     "package": "@ws-ogzy5ia1llnsnim0s4pa/406952b7-6c67-4d29-92bb-45c047e2f243",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system",
@@ -74,7 +74,7 @@
       "src/routes/__root.tsx": "e35d98edad5fa906d2806eaa58a5e560",
       "src/routes/colors.tsx": "9dcd93aac1fa16c21253ab97ea979087",
       "src/routes/components.tsx": "548eaf6fc99a655d8e2c794f140da685",
-      "src/routes/email-signatures.tsx": "67f8108c0669bd7308647bebbea4a63a",
+      "src/routes/email-signatures.tsx": "0efd2364a2e0dc57328782b5d8461a38",
       "src/routes/icons.tsx": "d05adf2eeb17eced9ea9114042e65087",
       "src/routes/index.tsx": "b39f71fadfaca2f941dc96f9bc55eb11",
       "src/routes/typography.tsx": "038fe3912e6571cc39f9a98dec5ee3a2",
