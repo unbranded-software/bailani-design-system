@@ -42,16 +42,6 @@ const signatures = [
     description: "The same spacious colour logo lockup and complete tagline, paired with Hera’s portrait and regulatory, compliance, accreditation, and quality credentials.",
   },
   {
-    id: "hera-reversed-navy",
-    name: "Hera Stavrinos",
-    role: "Director Regulatory, Compliance and Quality · COO",
-    design: "Reversed navy",
-    file: "/email-signatures/hera-stavrinos-reversed-navy.html",
-    filename: "hera-stavrinos-reversed-navy.html",
-    previewHeight: 440,
-    description: "The white logo and tagline reversed on Deep Navy Blue, with Hera’s regulatory, compliance, accreditation, and quality credentials.",
-  },
-  {
     id: "helen-reversed-navy",
     name: "Helen Bailanis Brown",
     role: "Founder",
@@ -60,6 +50,16 @@ const signatures = [
     filename: "helen-bailanis-brown-reversed-navy.html",
     previewHeight: 440,
     description: "The white logo and complete tagline reversed on Deep Navy Blue, followed by Helen’s portrait, registration, qualifications, and operations expertise.",
+  },
+  {
+    id: "hera-reversed-navy",
+    name: "Hera Stavrinos",
+    role: "Director Regulatory, Compliance and Quality · COO",
+    design: "Reversed navy",
+    file: "/email-signatures/hera-stavrinos-reversed-navy.html",
+    filename: "hera-stavrinos-reversed-navy.html",
+    previewHeight: 440,
+    description: "The white logo and tagline reversed on Deep Navy Blue, with Hera’s regulatory, compliance, accreditation, and quality credentials.",
   },
   {
     id: "helen",
