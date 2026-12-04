@@ -266,7 +266,11 @@ function EmailSignaturesPage() {
           title="A consistent sign-off."
           description="Helen Bailanis Brown and Hera Stavrinos · Colour lockup, reversed navy, and classic light signatures."
         />
-        <section className="mt-8 space-y-4 border-b border-border pb-8">
+        <details className="mt-8 border-b border-border pb-8">
+          <summary className="w-fit cursor-pointer list-none rounded-sm text-sm font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+            Public image folder and raw image links
+          </summary>
+          <div className="mt-6 space-y-4">
           <label htmlFor="image-folder" className="text-sm font-semibold">Image folder used in the signature code</label>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Input id="image-folder" type="url" value={imageFolder} onChange={event => { setImageFolder(event.target.value); setStatuses({}); }} aria-describedby="image-folder-help" />
@@ -303,7 +307,8 @@ function EmailSignaturesPage() {
               GitHub shows “404: Not Found” for raw links while the repository is private. To make them public, open the repository on GitHub, go to Settings → Danger Zone → Change visibility → Make public, then press Check images again. The code below already uses these links, so it will work as soon as the images are public.
             </Alert>
           )}
-        </section>
+          </div>
+        </details>
         <div className="mt-10 space-y-10">
           {signatures.map((signature) => <SignatureCard key={signature.id} signature={signature} imageFolder={imageFolder} dark={dark} />)}
         </div>
