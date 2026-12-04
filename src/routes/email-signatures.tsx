@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Copy, Download, ExternalLink } from "lucide-react";
 import { Alert, Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input } from "@/index";
@@ -67,6 +67,7 @@ type Signature = (typeof signatures)[number];
 
 function SignatureCard({ signature, imageFolder, dark }: { signature: Signature; imageFolder: string; dark: boolean }) {
   const [html, setHtml] = useState<string | null>(null);
+  const previewRef = useRef<HTMLIFrameElement>(null);
   const [loadError, setLoadError] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
@@ -88,6 +89,30 @@ function SignatureCard({ signature, imageFolder, dark }: { signature: Signature;
       active = false;
     };
   }, [signature.file, signature.filename]);
+
+  useEffect(() => {
+    const frame = previewRef.current;
+    if (!frame || !html) return;
+    const updateHeight = () => {
+      const document = frame.contentDocument;
+      if (!document?.documentElement) return;
+      const height = Math.ceil(document.documentElement.scrollHeight);
+      if (frame.style.height !== `${height}px`) frame.style.height = `${height}px`;
+    };
+    const observer = new ResizeObserver(updateHeight);
+    const handleLoad = () => {
+      updateHeight();
+      if (frame.contentDocument?.body) observer.observe(frame.contentDocument.body);
+    };
+    frame.addEventListener("load", handleLoad);
+    window.addEventListener("resize", updateHeight);
+    handleLoad();
+    return () => {
+      observer.disconnect();
+      frame.removeEventListener("load", handleLoad);
+      window.removeEventListener("resize", updateHeight);
+    };
+  }, [html, dark]);
 
   const exported = html && publicImageFolder(imageFolder) ? signatureExport(html, imageFolder) : null;
   const emailHtml = exported?.snippet ?? "";
@@ -135,11 +160,12 @@ function SignatureCard({ signature, imageFolder, dark }: { signature: Signature;
       </CardHeader>
       <CardContent>
         <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{signature.description}</p>
-        <div className="mt-6 overflow-x-auto rounded-md border border-border bg-background p-4">
+        <div className="mt-6 overflow-hidden rounded-md border border-border bg-background p-4">
           <iframe
+            ref={previewRef}
             srcDoc={html ? signaturePreviewDocument(html, dark) : ""}
             title={`${signature.name} email signature preview`}
-            className="w-[760px] max-w-none border-0 bg-background"
+            className="block w-full max-w-full border-0 bg-background"
             style={{ height: signature.previewHeight }}
           />
         </div>

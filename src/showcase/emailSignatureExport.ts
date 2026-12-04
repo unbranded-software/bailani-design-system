@@ -16,6 +16,7 @@ export function publicImageFolder(value: string): string | null {
   }
 }
 
+const responsiveStylePattern = /<style data-signature-responsive>[\s\S]*?<\/style>/;
 const darkStylePattern = /<style data-signature-dark-mode>[\s\S]*?<\/style>/;
 const darkRulesPattern = /\/\* DARK MODE START \*\/([\s\S]*?)\/\* DARK MODE END \*\//;
 
@@ -34,6 +35,7 @@ export function signatureExport(source: string, folder: string) {
   const start = document.indexOf('<table');
   const end = document.lastIndexOf('</table>');
   if (start < 0 || end < start) throw new Error("The signature table is missing.");
+  const responsiveStyle = document.match(responsiveStylePattern)?.[0] ?? "";
   const darkStyle = document.match(darkStylePattern)?.[0] ?? "";
-  return { document, snippet: `${darkStyle}${document.slice(start, end + '</table>'.length)}` };
+  return { document, snippet: `${responsiveStyle}${darkStyle}${document.slice(start, end + '</table>'.length)}` };
 }

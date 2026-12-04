@@ -25,11 +25,13 @@ test("the default export folder is the raw GitHub email-assets folder", () => {
   assert.equal(result.snippet, '<table><img src="https://raw.githubusercontent.com/unbranded-software/bailani-design-system/main/public/email-assets/hera-portrait.png"></table>');
 });
 
-const themedSource = '<html><head><style data-signature-dark-mode>@media (prefers-color-scheme: dark) {/* DARK MODE START */.email-page { background:#0b1c33 !important; }/* DARK MODE END */}</style></head><body class="email-page"><table class="email-signature"><tr><td>Signature</td></tr></table></body></html>';
+const themedSource = '<html><head><style data-signature-responsive>@media (max-width:520px) {.email-brand { font-size:24px; }}</style><style data-signature-dark-mode>@media (prefers-color-scheme: dark) {/* DARK MODE START */.email-page { background:#0b1c33 !important; }/* DARK MODE END */}</style></head><body class="email-page"><table class="email-signature"><tr><td>Signature</td></tr></table></body></html>';
 
-test("the snippet keeps dark-mode CSS without document chrome", () => {
+test("the snippet keeps responsive and dark-mode CSS without document chrome", () => {
   const result = signatureExport(themedSource, "https://example.com/email-assets");
-  assert.ok(result.snippet.startsWith("<style data-signature-dark-mode>"));
+  assert.ok(result.snippet.startsWith("<style data-signature-responsive>"));
+  assert.ok(result.snippet.includes("<style data-signature-dark-mode>"));
+  assert.ok(result.snippet.includes("max-width:520px"));
   assert.ok(result.snippet.includes("prefers-color-scheme: dark"));
   assert.ok(result.snippet.endsWith("</table>"));
   assert.equal(result.snippet.includes("<html"), false);
