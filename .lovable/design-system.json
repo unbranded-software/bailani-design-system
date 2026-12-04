@@ -999,7 +999,7 @@
           "type": "string"
         }
       ],
-      "usage": "Use to identify a clinician or team member, with initials as a reliable fallback.",
+      "usage": "Use to identify a clinician or team member, with initials as a reliable fallback. Choose sm for compact identity cues, md for everyday team listings, and lg for prominent profile displays.",
       "examples": [
         {
           "label": "Team member",

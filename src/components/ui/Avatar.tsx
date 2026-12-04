@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 const avatarVariants = cva("relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary font-semibold text-secondary-foreground", {
   variants: {
     size: {
-      sm: "size-8 text-xs",
-      md: "size-10 text-sm",
-      lg: "size-14 text-base",
+      sm: "size-10 text-sm",
+      md: "size-14 text-base",
+      lg: "size-18 text-lg",
     },
   },
   defaultVariants: { size: "md" },
