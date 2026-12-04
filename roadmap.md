@@ -12,3 +12,6 @@
 - [x] Fix the cramped logo placement in the two original email signatures
 - [x] Add colour-lockup and reversed-navy signature variants with full HTML source
 - [x] Verify all four previews, copy/download actions, and responsive layout
+- [x] Update signature exports to table-only HTML, add rendered copying, and validate public image folders
+- [x] Verify blocked export controls, all eight local preview images, and mobile layout; public export flow waits on hosting
+- [ ] Verify recipient-accessible images after a public website address is available (blocked: site unpublished and GitHub repository private)

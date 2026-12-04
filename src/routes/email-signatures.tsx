@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Copy, Download } from "lucide-react";
-import { Alert, Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/index";
+import { Alert, Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input } from "@/index";
+import { publicImageFolder, signatureExport } from "@/showcase/emailSignatureExport";
 import { CodeSnippet } from "@/showcase/ComponentSection";
 import { PageBody, PageHeader, ShowcaseShell } from "@/showcase/ShowcaseShell";
 
@@ -64,10 +65,11 @@ const signatures = [
 
 type Signature = (typeof signatures)[number];
 
-function SignatureCard({ signature }: { signature: Signature }) {
+function SignatureCard({ signature, imageFolder, verified }: { signature: Signature; imageFolder: string; verified: boolean }) {
   const [html, setHtml] = useState<string | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -87,21 +89,35 @@ function SignatureCard({ signature }: { signature: Signature }) {
     };
   }, [signature.file, signature.filename]);
 
-  const emailHtml = html?.replaceAll('src="/email-assets/', `src="${window.location.origin}/email-assets/`) ?? "";
+  const exported = html && publicImageFolder(imageFolder) ? signatureExport(html, imageFolder) : null;
+  const emailHtml = verified ? exported?.snippet ?? "" : "";
 
-  const copyHtml = async () => {
+  const copyHtml = async (rendered = false) => {
     if (!emailHtml) return;
-    await navigator.clipboard.writeText(emailHtml);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
+    try {
+      setCopyError(false);
+      if (rendered) {
+        const parsed = new DOMParser().parseFromString(emailHtml, "text/html");
+        await navigator.clipboard.write([new ClipboardItem({
+          "text/html": new Blob([emailHtml], { type: "text/html" }),
+          "text/plain": new Blob([parsed.body.innerText], { type: "text/plain" }),
+        })]);
+      } else {
+        await navigator.clipboard.writeText(emailHtml);
+      }
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setCopyError(true);
+    }
   };
 
-  const downloadHtml = () => {
+  const downloadHtml = (fullDocument = false) => {
     if (!emailHtml) return;
-    const url = URL.createObjectURL(new Blob([emailHtml], { type: "text/html;charset=utf-8" }));
+    const url = URL.createObjectURL(new Blob([fullDocument ? exported?.document ?? emailHtml : emailHtml], { type: "text/html;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = signature.filename;
+    anchor.download = fullDocument ? signature.filename : signature.filename.replace(".html", "-snippet.html");
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 0);
   };
@@ -128,19 +144,26 @@ function SignatureCard({ signature }: { signature: Signature }) {
           />
         </div>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Button onClick={copyHtml} disabled={!emailHtml} leftIcon={copied ? <Check /> : <Copy />}>
-            {copied ? "HTML copied" : "Copy HTML"}
+          <Button onClick={() => copyHtml()} disabled={!emailHtml} leftIcon={copied ? <Check /> : <Copy />}>
+            {copied ? "HTML copied" : "Copy signature HTML"}
           </Button>
-          <Button onClick={downloadHtml} disabled={!emailHtml} variant="outline" leftIcon={<Download />}>
-            Download HTML
+          <Button onClick={() => copyHtml(true)} disabled={!emailHtml} variant="outline" leftIcon={<Copy />}>
+            Copy for Gmail / Outlook
+          </Button>
+          <Button onClick={() => downloadHtml()} disabled={!emailHtml} variant="outline" leftIcon={<Download />}>
+            Download snippet
+          </Button>
+          <Button onClick={() => downloadHtml(true)} disabled={!emailHtml} variant="ghost" leftIcon={<Download />}>
+            Download full HTML
           </Button>
         </div>
+        {copyError && <Alert variant="destructive" title="Copy was blocked" className="mt-6">Download the full HTML, open it in a browser, and copy the rendered signature instead.</Alert>}
         {loadError ? (
           <Alert variant="destructive" title="HTML could not be loaded" className="mt-6">
             Open the source file directly from public/email-signatures/{signature.filename}.
           </Alert>
         ) : (
-          <CodeSnippet code={emailHtml || "Loading HTML…"} />
+          emailHtml ? <CodeSnippet code={emailHtml} /> : null
         )}
       </CardContent>
     </Card>
@@ -148,25 +171,64 @@ function SignatureCard({ signature }: { signature: Signature }) {
 }
 
 function EmailSignaturesPage() {
+  const [imageFolder, setImageFolder] = useState("");
+  const [checkedFolder, setCheckedFolder] = useState("");
+  const [checking, setChecking] = useState(false);
+  const [checkError, setCheckError] = useState("");
+  useEffect(() => {
+    const folder = publicImageFolder(`${window.location.origin}/email-assets`);
+    if (folder) setImageFolder(folder);
+  }, []);
+  const folder = publicImageFolder(imageFolder);
+  const verified = Boolean(folder && folder === checkedFolder);
+  const checkImages = async () => {
+    if (!folder) return;
+    setChecking(true);
+    setCheckedFolder("");
+    setCheckError("");
+    const filenames = ["bailani-logo.png", "bailani-white-logo.png", "helen-portrait.png", "hera-portrait.png"];
+    const results = await Promise.all(filenames.map(filename => new Promise<boolean>(resolve => {
+      const image = new Image();
+      const timeout = window.setTimeout(() => resolve(false), 10000);
+      const finish = (success: boolean) => { window.clearTimeout(timeout); resolve(success); };
+      image.onload = () => finish(image.naturalWidth > 0);
+      image.onerror = () => finish(false);
+      image.src = `${folder}/${filename}`;
+    })));
+    if (results.every(Boolean)) setCheckedFolder(folder);
+    else setCheckError(`Images could not load: ${filenames.filter((_, index) => !results[index]).join(", ")}. Check the public folder address and access permissions.`);
+    setChecking(false);
+  };
   return (
     <ShowcaseShell>
       <PageBody>
         <PageHeader
           eyebrow="Brand applications / Email"
           title="A consistent sign-off."
-          description="Four production-ready signatures combine the supplied portraits and original Bailani artwork with email-client-friendly table layouts. Choose a colour lockup, reversed navy, or classic light design, then copy or download its full HTML."
+          description="Helen Bailanis Brown and Hera Stavrinos · Colour lockup, reversed navy, and classic light signatures."
         />
-        <Alert title="Copy or download from the published site" className="mt-8">
-          The buttons generate absolute image URLs from the current site address. Use them after publishing so recipients can load the portraits and logo; the same images are stored in public/email-assets/ for GitHub.
+        <Alert title="Public image hosting required" className="mt-8">
+          Your GitHub screenshot shows a private repository. A folder named public does not make its files public, and preview links require a login. Publish this website with public access or host the four images on an existing public website; releasing the design system alone does not host email images.
         </Alert>
+        <section className="mt-8 space-y-4 border-b border-border pb-8">
+          <label htmlFor="image-folder" className="text-sm font-semibold">Public HTTPS image folder</label>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Input id="image-folder" type="url" value={imageFolder} onChange={event => { setImageFolder(event.target.value); setCheckError(""); }} aria-describedby="image-folder-help" />
+            <Button onClick={checkImages} disabled={!folder || checking} leftIcon={<Check />}>{checking ? "Checking images…" : "Check images"}</Button>
+          </div>
+          <p id="image-folder-help" className="text-sm text-muted-foreground">Use the published website address followed by /email-assets. Confirm each image also opens in a private browser window without signing in.</p>
+          {imageFolder && !folder && <Alert variant="destructive" title="Public HTTPS address needed">GitHub file pages, preview links, and local addresses cannot be used for recipients.</Alert>}
+          {checkError && <Alert variant="destructive" title="Images unavailable">{checkError}</Alert>}
+          {verified && <Alert title="All four images loaded">The export buttons now use this image folder. Send a test email to confirm recipient access.</Alert>}
+        </section>
         <div className="mt-10 space-y-10">
-          {signatures.map((signature) => <SignatureCard key={signature.id} signature={signature} />)}
+          {signatures.map((signature) => <SignatureCard key={signature.id} signature={signature} imageFolder={imageFolder} verified={verified} />)}
         </div>
         <section className="mt-12 border-t border-border pt-8">
           <h2 className="type-h3">Add a signature to your email</h2>
           <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-7 text-muted-foreground">
-            <li>Publish the site, then copy or download the HTML from this page.</li>
-            <li>For an HTML-aware signature editor, paste in the table markup. Otherwise, open the HTML file, select the rendered signature, and copy it.</li>
+            <li>Host the images publicly, enter the image folder above, and check the images.</li>
+            <li>Use only the table snippet in an HTML-aware editor—not the doctype, html, head, or body tags. For Gmail or Outlook’s visual signature editor, use Copy for Gmail / Outlook and paste the rendered signature, not source code.</li>
             <li>Paste the signature into your email client and send a test email to confirm that every image loads for a recipient.</li>
           </ol>
           <p className="mt-5 text-sm leading-7 text-muted-foreground">The source files live in <code className="rounded-sm bg-muted px-1.5 py-0.5 text-xs text-foreground">public/email-signatures/</code>, with all images in <code className="rounded-sm bg-muted px-1.5 py-0.5 text-xs text-foreground">public/email-assets/</code>.</p>
