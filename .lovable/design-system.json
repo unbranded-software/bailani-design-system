@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "name": "Bailani Design System",
+    "framework": "react",
+    "css_framework": "tailwind",
+    "source_type": "local",
+    "theme_files": ["src/styles.css"]
+  },
+  "components": [
+    {
+      "name": "BrandLogo",
+      "file": "src/components/ui/BrandLogo.tsx",
+      "usage": "Use for the approved Bailani identity on application headers, login screens, and branded documents.",
+      "examples": [{ "label": "Reversed brand header", "code": "<BrandLogo variant=\"white\" size=\"lg\" showTagline />" }],
+      "antipatterns": ["Do not redraw, stretch, recolor, or substitute the supplied symbol.", "Do not use the white artwork on a light surface."]
+    },
+    {
+      "name": "Button",
+      "file": "src/components/ui/Button.tsx",
+      "usage": "Use for actions and decisions; choose a variant that reflects hierarchy rather than decoration.",
+      "examples": [{ "label": "Primary action", "code": "<Button leftIcon={<Plus />}>Add practice</Button>" }],
+      "antipatterns": ["Do not place several primary buttons in one decision group.", "Do not use an icon-only size without an accessible label."]
+    },
+    {
+      "name": "Badge",
+      "file": "src/components/ui/Badge.tsx",
+      "usage": "Use for short record, quality, and workflow statuses.",
+      "examples": [{ "label": "Verified status", "code": "<Badge variant=\"success\"><Check />Verified</Badge>" }],
+      "antipatterns": ["Do not put paragraphs or interactive controls inside a badge.", "Do not communicate status through color without text."]
+    },
+    {
+      "name": "Card",
+      "file": "src/components/ui/Card.tsx",
+      "usage": "Use to group a coherent subject or task with optional header, content, and footer sections.",
+      "examples": [{ "label": "Quality summary", "code": "<Card><CardHeader><CardTitle>Quality control</CardTitle></CardHeader><CardContent>All controls passed.</CardContent></Card>" }],
+      "antipatterns": ["Do not nest cards repeatedly to create spacing.", "Do not use elevated cards for every content group."]
+    },
+    {
+      "name": "Input",
+      "file": "src/components/ui/Input.tsx",
+      "usage": "Use for single-line text entry with a persistent label and specific guidance or error text.",
+      "examples": [{ "label": "Required identifier", "code": "<Input label=\"Practice number\" hint=\"Issued by the HPCSA\" required />" }],
+      "antipatterns": ["Do not use placeholder text as the only label.", "Do not show an error without explaining how to resolve it."]
+    },
+    {
+      "name": "Textarea",
+      "file": "src/components/ui/Textarea.tsx",
+      "usage": "Use for multiline observations, notes, and corrective-action details.",
+      "examples": [{ "label": "Clinical notes", "code": "<Textarea label=\"Clinical notes\" placeholder=\"Record relevant observations\" />" }],
+      "antipatterns": ["Do not use for single-line identifiers.", "Do not request unnecessary patient identifiers."]
+    },
+    {
+      "name": "Select",
+      "file": "src/components/ui/Select.tsx",
+      "usage": "Use for choosing one value from a fixed option set with familiar native behavior.",
+      "examples": [{ "label": "Practice selection", "code": "<Select label=\"Practice\" options={practiceOptions} />" }],
+      "antipatterns": ["Do not use for navigation.", "Do not hide the currently selected label."]
+    },
+    {
+      "name": "Checkbox",
+      "file": "src/components/ui/Checkbox.tsx",
+      "usage": "Use for independent choices and explicit review confirmations.",
+      "examples": [{ "label": "Quality review", "code": "<Checkbox label=\"I reviewed the quality control record\" />" }],
+      "antipatterns": ["Do not use for an immediate setting that needs a switch.", "Do not use for mutually exclusive choices."]
+    },
+    {
+      "name": "Switch",
+      "file": "src/components/ui/Switch.tsx",
+      "usage": "Use for a setting that takes effect immediately and has a clear on/off state.",
+      "examples": [{ "label": "Reminders", "code": "<Switch label=\"QC reminders\" checked={enabled} onCheckedChange={setEnabled} />" }],
+      "antipatterns": ["Do not use when a separate save action is required.", "Do not leave the setting without a visible label."]
+    },
+    {
+      "name": "Alert",
+      "file": "src/components/ui/Alert.tsx",
+      "usage": "Use for timely, contextual feedback beside the task or record it concerns.",
+      "examples": [{ "label": "Successful control", "code": "<Alert variant=\"success\" title=\"Quality control passed\">The analyzer is ready.</Alert>" }],
+      "antipatterns": ["Do not use for permanent explanatory copy.", "Do not rely on color without the title and icon."]
+    },
+    {
+      "name": "Tabs",
+      "file": "src/components/ui/Tabs.tsx",
+      "usage": "Use to switch between closely related views while preserving page context.",
+      "examples": [{ "label": "Record views", "code": "<Tabs items={[{ value: 'results', label: 'Results', content: <ResultsPanel /> }]} />" }],
+      "antipatterns": ["Do not use tabs for sequential steps.", "Do not hide unrelated navigation destinations in tabs."]
+    },
+    {
+      "name": "Accordion",
+      "file": "src/components/ui/Accordion.tsx",
+      "usage": "Use to disclose supporting procedures and details without overwhelming the primary workflow.",
+      "examples": [{ "label": "Procedure detail", "code": "<Accordion items={[{ value: 'qc', title: 'Quality control', content: 'All controls passed.' }]} />" }],
+      "antipatterns": ["Do not hide required errors inside a closed section.", "Do not use for primary page navigation."]
+    },
+    {
+      "name": "Dialog",
+      "file": "src/components/ui/Dialog.tsx",
+      "usage": "Use for a focused decision or short task that requires attention without losing the underlying context.",
+      "examples": [{ "label": "Authorization", "code": "<Dialog open={open} onOpenChange={setOpen} title=\"Authorize result\">Review the quality record.</Dialog>" }],
+      "antipatterns": ["Do not use for long forms that deserve a page.", "Do not remove the accessible close action."]
+    },
+    {
+      "name": "Progress",
+      "file": "src/components/ui/Progress.tsx",
+      "usage": "Use for measurable completion such as verification steps or file processing.",
+      "examples": [{ "label": "Quality checks", "code": "<Progress label=\"Quality checks\" value={75} showValue />" }],
+      "antipatterns": ["Do not show a precise percentage for unknown duration.", "Do not use a bar without an accessible label."]
+    },
+    {
+      "name": "Avatar",
+      "file": "src/components/ui/Avatar.tsx",
+      "usage": "Use to identify a clinician or team member, with initials as a reliable fallback.",
+      "examples": [{ "label": "Team member", "code": "<Avatar alt=\"Helen Bailanis Brown\" size=\"md\" />" }],
+      "antipatterns": ["Do not use decorative images without meaningful alternative text.", "Do not use avatars as unlabeled interactive controls."]
+    },
+    {
+      "name": "Table",
+      "file": "src/components/ui/Table.tsx",
+      "usage": "Use for aligned, comparable records such as results, stock, and quality logs.",
+      "examples": [{ "label": "Result log", "code": "<Table><TableHeader>...</TableHeader><TableBody>...</TableBody></Table>" }],
+      "antipatterns": ["Do not use tables for visual layout.", "Do not omit header cells for column meaning."]
+    },
+    {
+      "name": "Separator",
+      "file": "src/components/ui/Separator.tsx",
+      "usage": "Use a restrained rule to distinguish adjacent content groups.",
+      "examples": [{ "label": "Content groups", "code": "<Separator />" }],
+      "antipatterns": ["Do not add separators when spacing already makes the grouping clear.", "Do not use decorative rules as interactive controls."]
+    },
+    {
+      "name": "Skeleton",
+      "file": "src/components/ui/Skeleton.tsx",
+      "usage": "Use to reserve the shape of content while it loads and reduce layout movement.",
+      "examples": [{ "label": "Loading text", "code": "<Skeleton className=\"h-4 w-2/3\" />" }],
+      "antipatterns": ["Do not use for indefinite delays without an explanation.", "Do not announce decorative skeletons to assistive technology."]
+    },
+    {
+      "name": "Breadcrumb",
+      "file": "src/components/ui/Breadcrumb.tsx",
+      "usage": "Use to show the current record's position in a hierarchy and provide routes back upward.",
+      "examples": [{ "label": "Practice record", "code": "<Breadcrumb items={[{ label: 'Practices', href: '/practices' }, { label: 'Arcadia Clinic' }]} />" }],
+      "antipatterns": ["Do not make the current page a link.", "Do not use breadcrumbs for unrelated page history."]
+    }
+  ]
+}
