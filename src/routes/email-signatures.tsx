@@ -95,9 +95,9 @@ function SignatureCard({ signature, imageFolder, dark }: { signature: Signature;
     if (!frame || !html) return;
     const updateHeight = () => {
       const document = frame.contentDocument;
-      if (!document?.documentElement) return;
-      const height = Math.ceil(document.documentElement.scrollHeight);
-      if (frame.style.height !== `${height}px`) frame.style.height = `${height}px`;
+      if (!document?.body) return;
+      const height = Math.ceil(document.body.getBoundingClientRect().height);
+      if (height > 0 && frame.style.height !== `${height}px`) frame.style.height = `${height}px`;
     };
     const observer = new ResizeObserver(updateHeight);
     const handleLoad = () => {
@@ -160,7 +160,7 @@ function SignatureCard({ signature, imageFolder, dark }: { signature: Signature;
       </CardHeader>
       <CardContent>
         <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{signature.description}</p>
-        <div className="mt-6 overflow-hidden rounded-md border border-border bg-background p-4">
+        <div className="mt-6 overflow-hidden rounded-md border border-border bg-background p-0">
           <iframe
             ref={previewRef}
             srcDoc={html ? signaturePreviewDocument(html, dark) : ""}
