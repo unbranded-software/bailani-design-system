@@ -1,144 +1,1249 @@
 {
   "meta": {
     "name": "Bailani Design System",
+    "package": "@ws-ogzy5ia1llnsnim0s4pa/406952b7-6c67-4d29-92bb-45c047e2f243",
+    "version": "1.0.0",
     "framework": "react",
     "css_framework": "tailwind",
+    "starter_template": "custom_design_system",
+    "theme_files": [
+      "src/styles.css"
+    ],
     "source_type": "local",
-    "theme_files": ["src/styles.css"]
+    "source_manifest": {
+      "#enrichment": "4e9e680c92bd16520cb7c557c954343ac43488e79015f6101b16cee001517f44",
+      ".dsignore": "2c7d76468c15bc0f1499420154f01ae3",
+      ".gitignore": "6059213806e442947666752f3db6bfdc",
+      ".lovable/meta.yaml": "86a17ac0d6b10fddfde4cdc325cb93a7",
+      ".lovable/sources.yaml": "d60f4c15e1261caabb4a28841c7246e9",
+      ".lovable/system.md": "1813754f1d1a98dc34b9509efe8e8a51",
+      "AGENTS.md": "442164b06c900404d2dcf674e4631ce1",
+      "README.md": "d19675c449605f23c7cfa133c69b398b",
+      "bunfig.toml": "25f4c8696b22b0943db7191e0cdf7942",
+      "eslint.config.js": "1b68885bb513c6396cb8f0606bbd892b",
+      "lovable.toml": "9636c1bf32f9901bfba4eabb92981217",
+      "mockupPreviewPlugin.ts": "331c56b72ab88e9510bdaf1f21f2370e",
+      "package.json": "8bf98876d35c44957cce1e7fa9225f85",
+      "public/email-assets/bailani-logo.png": "20dc9aa3e2ed06480a590037f4ed912e",
+      "public/email-assets/bailani-white-logo.png": "9f050b1fa0bc53f06a5018b8de7e6ee0",
+      "public/email-assets/helen-portrait.png": "cc3c61b48759bbde26599a08f7b4eb1a",
+      "public/email-assets/hera-portrait.png": "e3cc07b174f2dadfe1a09e7b3ea4d4d3",
+      "public/email-signatures/README.md": "540e14a21c576c3f313579263ee530d9",
+      "public/email-signatures/helen-bailanis-brown-brand-lockup.html": "1f1dfa7506de1567aa81b5a731206083",
+      "public/email-signatures/helen-bailanis-brown.html": "14e3499a40d09c312bb6dfb7e7e3e519",
+      "public/email-signatures/hera-stavrinos-reversed-navy.html": "7501748d5fe333dbcae5d8644ecf3d67",
+      "public/email-signatures/hera-stavrinos.html": "bb03e35a2c66760bec415fa20fc519b4",
+      "public/favicon.png": "71e4d8057f16001f86507efbb68f099f",
+      "roadmap.md": "03aa302661952fe6146eebbc1a3c0a45",
+      "src/assets/logos/bailani-black.png": "147024b34414711386dbcf54782c5dd7",
+      "src/assets/logos/bailani-colour.png": "20dc9aa3e2ed06480a590037f4ed912e",
+      "src/assets/logos/bailani-white.png": "9f050b1fa0bc53f06a5018b8de7e6ee0",
+      "src/components/ui/Accordion.tsx": "7a105bbe03b5384334a565d0f3c954b0",
+      "src/components/ui/Alert.tsx": "a7f844392f8c490e67b008991f4c6f8e",
+      "src/components/ui/Avatar.tsx": "baaaff75f169d62b56d95b9ce07efdc3",
+      "src/components/ui/Badge.tsx": "7042ae99b72055c981615af4737f6f2f",
+      "src/components/ui/BrandLogo.tsx": "903f6be26d1127577e7f91e197b66fcc",
+      "src/components/ui/Breadcrumb.tsx": "23133fb52c72f27c5e9248f41cede4b7",
+      "src/components/ui/Button.tsx": "70548826d397e32ce1df2244470aeab6",
+      "src/components/ui/Card.tsx": "7410e6f018ff8f22b76a17c0e53e872e",
+      "src/components/ui/Checkbox.tsx": "7322e1e2eb40817da61ddeb9d42b3938",
+      "src/components/ui/Dialog.tsx": "a3140e86798302f1ae63a04c58e4eb06",
+      "src/components/ui/Input.tsx": "2d8b047ccd74099ca421862494a5cebf",
+      "src/components/ui/Progress.tsx": "e318dda8670d05720ace3b131b48a353",
+      "src/components/ui/Select.tsx": "5c1f9b5d7d1b7f6c6d08e2d4a0898dbe",
+      "src/components/ui/Separator.tsx": "8e90697a7e76997305cdde93f7abba6a",
+      "src/components/ui/Skeleton.tsx": "6ceab2af0c236bf143f977ae6de2ddae",
+      "src/components/ui/Switch.tsx": "8176353507273a0f26584cbf5eab2bac",
+      "src/components/ui/Table.tsx": "8b0839d499d169336b4760cf5fc0bed7",
+      "src/components/ui/Tabs.tsx": "09e2fafa425d98fa9b1df98b6e502ed7",
+      "src/components/ui/Textarea.tsx": "78b6a6836777778184541e4deaeb5029",
+      "src/components/ui/icons.ts": "0f54550aeaff3b8406efc7401ee8fc30",
+      "src/index.ts": "fc0a2cf03445f24df4c734d58aee9d32",
+      "src/lib/utils.ts": "d9837f38cc05303254571985e3164050",
+      "src/mockup-preview.d.ts": "ae9d81e2b8514e13fd59b5b6bece9a64",
+      "src/routeTree.gen.ts": "5ce0d050fdef2e5b3332efa61265af7a",
+      "src/router.tsx": "8f905e713b0eba7fa8148b7995a708c9",
+      "src/routes/[__component].preview.$.tsx": "e63e4b151fa738d36cb24710d2dbea18",
+      "src/routes/[__mockup].preview.$.tsx": "bc9ea23fc46521b323ef461c9e77ff48",
+      "src/routes/__root.tsx": "e35d98edad5fa906d2806eaa58a5e560",
+      "src/routes/colors.tsx": "9dcd93aac1fa16c21253ab97ea979087",
+      "src/routes/components.tsx": "548eaf6fc99a655d8e2c794f140da685",
+      "src/routes/email-signatures.tsx": "7f77f22ffcd2b1aaade94a61783017d6",
+      "src/routes/icons.tsx": "d05adf2eeb17eced9ea9114042e65087",
+      "src/routes/index.tsx": "004106d3f1a397cb930f8763a6e645fb",
+      "src/routes/typography.tsx": "038fe3912e6571cc39f9a98dec5ee3a2",
+      "src/showcase/ComponentSection.tsx": "afabefd33a28054742979b111dbd0572",
+      "src/showcase/ShowcaseShell.tsx": "1b2439593a7eae7e654c8cb15506cbb1",
+      "src/styles.css": "81af547e14f87dc7a697dc7d45aa2e6f",
+      "tsconfig.json": "994abf64c2b9f78b568879f80ed0170e",
+      "vite.config.ts": "3fa30a9c7d774713d4f02f08596d3889",
+      "wrangler.jsonc": "680b897d48e44bcc65fe437c29b38f3b"
+    },
+    "pipeline_version": 8
+  },
+  "tokens": {
+    "color": [
+      {
+        "name": "--navy",
+        "raw": "#1c4179",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--steel",
+        "raw": "#6289bb",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--silver",
+        "raw": "#ced2d4",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--white",
+        "raw": "#ffffff",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--black",
+        "raw": "#000000",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--overlay",
+        "raw": "rgb(11 28 51 / 0.62)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--background",
+        "raw": "#f7f9fc",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--foreground",
+        "raw": "#142f52",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card",
+        "raw": "#ffffff",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card-foreground",
+        "raw": "#142f52",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary",
+        "raw": "#1c4179",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary-foreground",
+        "raw": "#ffffff",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--secondary",
+        "raw": "#e8eff7",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--secondary-foreground",
+        "raw": "#1c4179",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted",
+        "raw": "#eef2f6",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted-foreground",
+        "raw": "#52667c",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--accent",
+        "raw": "#dce8f5",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--accent-foreground",
+        "raw": "#1c4179",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--border",
+        "raw": "#d8dfe7",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--input",
+        "raw": "#cbd5e1",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--ring",
+        "raw": "#6289bb",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--success",
+        "raw": "#236b56",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--success-foreground",
+        "raw": "#ffffff",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--success-soft",
+        "raw": "#e5f2ed",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--warning",
+        "raw": "#8a5a13",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--warning-foreground",
+        "raw": "#ffffff",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--warning-soft",
+        "raw": "#fbf0dc",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive",
+        "raw": "#a1323c",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive-foreground",
+        "raw": "#ffffff",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive-soft",
+        "raw": "#f9e8ea",
+        "source": "src/styles.css"
+      }
+    ],
+    "spacing": [
+      {
+        "name": "--space-1",
+        "raw": "0.25rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--space-2",
+        "raw": "0.5rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--space-3",
+        "raw": "0.75rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--space-4",
+        "raw": "1rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--space-6",
+        "raw": "1.5rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--space-8",
+        "raw": "2rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--space-12",
+        "raw": "3rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--space-16",
+        "raw": "4rem",
+        "source": "src/styles.css"
+      }
+    ],
+    "typography": [
+      {
+        "name": "--font-sans",
+        "raw": "\"Montserrat\", ui-sans-serif, system-ui, sans-serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-display",
+        "raw": "\"Cinzel\", Georgia, serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-brand-small",
+        "raw": "0.55rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-brand-small--line-height",
+        "raw": "1.2",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-caption",
+        "raw": "0.75rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-caption--line-height",
+        "raw": "1.25rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-body",
+        "raw": "0.9375rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-body--line-height",
+        "raw": "1.65",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-lead",
+        "raw": "1.125rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-lead--line-height",
+        "raw": "1.75",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-display",
+        "raw": "clamp(2.75rem, 7vw, 5.5rem)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-display--line-height",
+        "raw": "1.02",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h1",
+        "raw": "clamp(2.25rem, 5vw, 3.75rem)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h1--line-height",
+        "raw": "1.08",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h2",
+        "raw": "clamp(1.75rem, 3vw, 2.5rem)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h2--line-height",
+        "raw": "1.15",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h3",
+        "raw": "1.375rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h3--line-height",
+        "raw": "1.3",
+        "source": "src/styles.css"
+      }
+    ],
+    "radius": [
+      {
+        "name": "--radius-sm",
+        "raw": "0.375rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-md",
+        "raw": "0.625rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-lg",
+        "raw": "0.875rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-xl",
+        "raw": "1.25rem",
+        "source": "src/styles.css"
+      }
+    ],
+    "shadow": [
+      {
+        "name": "--shadow-color",
+        "raw": "rgb(28 65 121 / 0.08)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--shadow-sm",
+        "raw": "0 1px 2px var(--shadow-color)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--shadow-md",
+        "raw": "0 8px 24px var(--shadow-color)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--shadow-lg",
+        "raw": "0 20px 48px var(--shadow-color)",
+        "source": "src/styles.css"
+      }
+    ],
+    "other": [
+      {
+        "name": "--tracking-brand",
+        "raw": "0.2em",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--tracking-tagline",
+        "raw": "0.15em",
+        "source": "src/styles.css"
+      }
+    ]
   },
   "components": [
     {
       "name": "BrandLogo",
-      "file": "src/components/ui/BrandLogo.tsx",
+      "file": "src/components/ui/BrandLogo",
+      "import_path": "",
+      "props": [
+        {
+          "name": "showTagline",
+          "type": "boolean",
+          "default": "false"
+        }
+      ],
       "usage": "Use for the approved Bailani identity on application headers, login screens, and branded documents.",
-      "examples": [{ "label": "Reversed brand header", "code": "<BrandLogo variant=\"white\" size=\"lg\" showTagline />" }],
-      "antipatterns": ["Do not redraw, stretch, recolor, or substitute the supplied symbol.", "Do not use the white artwork on a light surface."]
+      "examples": [
+        {
+          "label": "Reversed brand header",
+          "code": "\u003cBrandLogo variant=\"white\" size=\"lg\" showTagline /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not redraw, stretch, recolor, or substitute the supplied symbol.",
+        "Do not use the white artwork on a light surface."
+      ]
     },
     {
       "name": "Button",
-      "file": "src/components/ui/Button.tsx",
+      "file": "src/components/ui/Button",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost",
+            "destructive"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg",
+            "icon"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "leftIcon",
+          "type": "any"
+        },
+        {
+          "name": "rightIcon",
+          "type": "any"
+        }
+      ],
       "usage": "Use for actions and decisions; choose a variant that reflects hierarchy rather than decoration.",
-      "examples": [{ "label": "Primary action", "code": "<Button leftIcon={<Plus />}>Add practice</Button>" }],
-      "antipatterns": ["Do not place several primary buttons in one decision group.", "Do not use an icon-only size without an accessible label."]
+      "examples": [
+        {
+          "label": "Primary action",
+          "code": "\u003cButton leftIcon={\u003cPlus /\u003e}\u003eAdd practice\u003c/Button\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not place several primary buttons in one decision group.",
+        "Do not use an icon-only size without an accessible label."
+      ]
     },
     {
       "name": "Badge",
-      "file": "src/components/ui/Badge.tsx",
+      "file": "src/components/ui/Badge",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "neutral",
+            "info",
+            "success",
+            "warning",
+            "destructive"
+          ],
+          "default": "neutral"
+        }
+      ],
       "usage": "Use for short record, quality, and workflow statuses.",
-      "examples": [{ "label": "Verified status", "code": "<Badge variant=\"success\"><Check />Verified</Badge>" }],
-      "antipatterns": ["Do not put paragraphs or interactive controls inside a badge.", "Do not communicate status through color without text."]
+      "examples": [
+        {
+          "label": "Verified status",
+          "code": "\u003cBadge variant=\"success\"\u003e\u003cCheck /\u003eVerified\u003c/Badge\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not put paragraphs or interactive controls inside a badge.",
+        "Do not communicate status through color without text."
+      ]
     },
     {
       "name": "Card",
-      "file": "src/components/ui/Card.tsx",
+      "file": "src/components/ui/Card",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "outlined",
+            "elevated",
+            "quiet"
+          ],
+          "default": "outlined"
+        }
+      ],
       "usage": "Use to group a coherent subject or task with optional header, content, and footer sections.",
-      "examples": [{ "label": "Quality summary", "code": "<Card><CardHeader><CardTitle>Quality control</CardTitle></CardHeader><CardContent>All controls passed.</CardContent></Card>" }],
-      "antipatterns": ["Do not nest cards repeatedly to create spacing.", "Do not use elevated cards for every content group."]
+      "examples": [
+        {
+          "label": "Quality summary",
+          "code": "\u003cCard\u003e\u003cCardHeader\u003e\u003cCardTitle\u003eQuality control\u003c/CardTitle\u003e\u003c/CardHeader\u003e\u003cCardContent\u003eAll controls passed.\u003c/CardContent\u003e\u003c/Card\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not nest cards repeatedly to create spacing.",
+        "Do not use elevated cards for every content group."
+      ]
+    },
+    {
+      "name": "CardHeader",
+      "file": "src/components/ui/Card",
+      "import_path": ""
+    },
+    {
+      "name": "CardTitle",
+      "file": "src/components/ui/Card",
+      "import_path": ""
+    },
+    {
+      "name": "CardDescription",
+      "file": "src/components/ui/Card",
+      "import_path": ""
+    },
+    {
+      "name": "CardContent",
+      "file": "src/components/ui/Card",
+      "import_path": ""
+    },
+    {
+      "name": "CardFooter",
+      "file": "src/components/ui/Card",
+      "import_path": ""
     },
     {
       "name": "Input",
-      "file": "src/components/ui/Input.tsx",
+      "file": "src/components/ui/Input",
+      "import_path": "",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "invalid",
+          "type": "enum",
+          "values": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "hint",
+          "type": "string"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        }
+      ],
       "usage": "Use for single-line text entry with a persistent label and specific guidance or error text.",
-      "examples": [{ "label": "Required identifier", "code": "<Input label=\"Practice number\" hint=\"Issued by the HPCSA\" required />" }],
-      "antipatterns": ["Do not use placeholder text as the only label.", "Do not show an error without explaining how to resolve it."]
+      "examples": [
+        {
+          "label": "Required identifier",
+          "code": "\u003cInput label=\"Practice number\" hint=\"Issued by the HPCSA\" required /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not use placeholder text as the only label.",
+        "Do not show an error without explaining how to resolve it."
+      ]
     },
     {
       "name": "Textarea",
-      "file": "src/components/ui/Textarea.tsx",
+      "file": "src/components/ui/Textarea",
+      "import_path": "",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "hint",
+          "type": "string"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        }
+      ],
       "usage": "Use for multiline observations, notes, and corrective-action details.",
-      "examples": [{ "label": "Clinical notes", "code": "<Textarea label=\"Clinical notes\" placeholder=\"Record relevant observations\" />" }],
-      "antipatterns": ["Do not use for single-line identifiers.", "Do not request unnecessary patient identifiers."]
+      "examples": [
+        {
+          "label": "Clinical notes",
+          "code": "\u003cTextarea label=\"Clinical notes\" placeholder=\"Record relevant observations\" /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not use for single-line identifiers.",
+        "Do not request unnecessary patient identifiers."
+      ]
     },
     {
       "name": "Select",
-      "file": "src/components/ui/Select.tsx",
+      "file": "src/components/ui/Select",
+      "import_path": "",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "hint",
+          "type": "string"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        },
+        {
+          "name": "options",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        }
+      ],
       "usage": "Use for choosing one value from a fixed option set with familiar native behavior.",
-      "examples": [{ "label": "Practice selection", "code": "<Select label=\"Practice\" options={practiceOptions} />" }],
-      "antipatterns": ["Do not use for navigation.", "Do not hide the currently selected label."]
+      "examples": [
+        {
+          "label": "Practice selection",
+          "code": "\u003cSelect label=\"Practice\" options={practiceOptions} /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not use for navigation.",
+        "Do not hide the currently selected label."
+      ]
     },
     {
       "name": "Checkbox",
-      "file": "src/components/ui/Checkbox.tsx",
+      "file": "src/components/ui/Checkbox",
+      "import_path": "",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string"
+        }
+      ],
       "usage": "Use for independent choices and explicit review confirmations.",
-      "examples": [{ "label": "Quality review", "code": "<Checkbox label=\"I reviewed the quality control record\" />" }],
-      "antipatterns": ["Do not use for an immediate setting that needs a switch.", "Do not use for mutually exclusive choices."]
+      "examples": [
+        {
+          "label": "Quality review",
+          "code": "\u003cCheckbox label=\"I reviewed the quality control record\" /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not use for an immediate setting that needs a switch.",
+        "Do not use for mutually exclusive choices."
+      ]
     },
     {
       "name": "Switch",
-      "file": "src/components/ui/Switch.tsx",
+      "file": "src/components/ui/Switch",
+      "import_path": "",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "checked",
+          "type": "boolean"
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "function"
+        }
+      ],
       "usage": "Use for a setting that takes effect immediately and has a clear on/off state.",
-      "examples": [{ "label": "Reminders", "code": "<Switch label=\"QC reminders\" checked={enabled} onCheckedChange={setEnabled} />" }],
-      "antipatterns": ["Do not use when a separate save action is required.", "Do not leave the setting without a visible label."]
+      "examples": [
+        {
+          "label": "Reminders",
+          "code": "\u003cSwitch label=\"QC reminders\" checked={enabled} onCheckedChange={setEnabled} /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not use when a separate save action is required.",
+        "Do not leave the setting without a visible label."
+      ]
     },
     {
       "name": "Alert",
-      "file": "src/components/ui/Alert.tsx",
+      "file": "src/components/ui/Alert",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "info",
+            "success",
+            "warning",
+            "destructive"
+          ],
+          "default": "info"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "action",
+          "type": "any"
+        }
+      ],
       "usage": "Use for timely, contextual feedback beside the task or record it concerns.",
-      "examples": [{ "label": "Successful control", "code": "<Alert variant=\"success\" title=\"Quality control passed\">The analyzer is ready.</Alert>" }],
-      "antipatterns": ["Do not use for permanent explanatory copy.", "Do not rely on color without the title and icon."]
+      "examples": [
+        {
+          "label": "Successful control",
+          "code": "\u003cAlert variant=\"success\" title=\"Quality control passed\"\u003eThe analyzer is ready.\u003c/Alert\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not use for permanent explanatory copy.",
+        "Do not rely on color without the title and icon."
+      ]
     },
     {
       "name": "Tabs",
-      "file": "src/components/ui/Tabs.tsx",
+      "file": "src/components/ui/Tabs",
+      "import_path": "",
+      "props": [
+        {
+          "name": "items",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string"
+        },
+        {
+          "name": "onValueChange",
+          "type": "function"
+        }
+      ],
       "usage": "Use to switch between closely related views while preserving page context.",
-      "examples": [{ "label": "Record views", "code": "<Tabs items={[{ value: 'results', label: 'Results', content: <ResultsPanel /> }]} />" }],
-      "antipatterns": ["Do not use tabs for sequential steps.", "Do not hide unrelated navigation destinations in tabs."]
+      "examples": [
+        {
+          "label": "Record views",
+          "code": "\u003cTabs items={[{ value: 'results', label: 'Results', content: \u003cResultsPanel /\u003e }]} /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not use tabs for sequential steps.",
+        "Do not hide unrelated navigation destinations in tabs."
+      ]
     },
     {
       "name": "Accordion",
-      "file": "src/components/ui/Accordion.tsx",
+      "file": "src/components/ui/Accordion",
+      "import_path": "",
+      "props": [
+        {
+          "name": "items",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string"
+        }
+      ],
       "usage": "Use to disclose supporting procedures and details without overwhelming the primary workflow.",
-      "examples": [{ "label": "Procedure detail", "code": "<Accordion items={[{ value: 'qc', title: 'Quality control', content: 'All controls passed.' }]} />" }],
-      "antipatterns": ["Do not hide required errors inside a closed section.", "Do not use for primary page navigation."]
+      "examples": [
+        {
+          "label": "Procedure detail",
+          "code": "\u003cAccordion items={[{ value: 'qc', title: 'Quality control', content: 'All controls passed.' }]} /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not hide required errors inside a closed section.",
+        "Do not use for primary page navigation."
+      ]
     },
     {
       "name": "Dialog",
-      "file": "src/components/ui/Dialog.tsx",
+      "file": "src/components/ui/Dialog",
+      "import_path": "",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "function",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "footer",
+          "type": "any"
+        }
+      ],
       "usage": "Use for a focused decision or short task that requires attention without losing the underlying context.",
-      "examples": [{ "label": "Authorization", "code": "<Dialog open={open} onOpenChange={setOpen} title=\"Authorize result\">Review the quality record.</Dialog>" }],
-      "antipatterns": ["Do not use for long forms that deserve a page.", "Do not remove the accessible close action."]
+      "examples": [
+        {
+          "label": "Authorization",
+          "code": "\u003cDialog open={open} onOpenChange={setOpen} title=\"Authorize result\"\u003eReview the quality record.\u003c/Dialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not use for long forms that deserve a page.",
+        "Do not remove the accessible close action."
+      ]
     },
     {
       "name": "Progress",
-      "file": "src/components/ui/Progress.tsx",
+      "file": "src/components/ui/Progress",
+      "import_path": "",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "100"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "default": "false"
+        }
+      ],
       "usage": "Use for measurable completion such as verification steps or file processing.",
-      "examples": [{ "label": "Quality checks", "code": "<Progress label=\"Quality checks\" value={75} showValue />" }],
-      "antipatterns": ["Do not show a precise percentage for unknown duration.", "Do not use a bar without an accessible label."]
+      "examples": [
+        {
+          "label": "Quality checks",
+          "code": "\u003cProgress label=\"Quality checks\" value={75} showValue /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not show a precise percentage for unknown duration.",
+        "Do not use a bar without an accessible label."
+      ]
     },
     {
       "name": "Avatar",
-      "file": "src/components/ui/Avatar.tsx",
+      "file": "src/components/ui/Avatar",
+      "import_path": "",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "src",
+          "type": "string"
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "fallback",
+          "type": "string"
+        }
+      ],
       "usage": "Use to identify a clinician or team member, with initials as a reliable fallback.",
-      "examples": [{ "label": "Team member", "code": "<Avatar alt=\"Helen Bailanis Brown\" size=\"md\" />" }],
-      "antipatterns": ["Do not use decorative images without meaningful alternative text.", "Do not use avatars as unlabeled interactive controls."]
+      "examples": [
+        {
+          "label": "Team member",
+          "code": "\u003cAvatar alt=\"Helen Bailanis Brown\" size=\"md\" /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not use decorative images without meaningful alternative text.",
+        "Do not use avatars as unlabeled interactive controls."
+      ]
     },
     {
       "name": "Table",
-      "file": "src/components/ui/Table.tsx",
+      "file": "src/components/ui/Table",
+      "import_path": "",
       "usage": "Use for aligned, comparable records such as results, stock, and quality logs.",
-      "examples": [{ "label": "Result log", "code": "<Table><TableHeader>...</TableHeader><TableBody>...</TableBody></Table>" }],
-      "antipatterns": ["Do not use tables for visual layout.", "Do not omit header cells for column meaning."]
+      "examples": [
+        {
+          "label": "Result log",
+          "code": "\u003cTable\u003e\u003cTableHeader\u003e...\u003c/TableHeader\u003e\u003cTableBody\u003e...\u003c/TableBody\u003e\u003c/Table\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not use tables for visual layout.",
+        "Do not omit header cells for column meaning."
+      ]
+    },
+    {
+      "name": "TableHeader",
+      "file": "src/components/ui/Table",
+      "import_path": ""
+    },
+    {
+      "name": "TableBody",
+      "file": "src/components/ui/Table",
+      "import_path": ""
+    },
+    {
+      "name": "TableRow",
+      "file": "src/components/ui/Table",
+      "import_path": ""
+    },
+    {
+      "name": "TableHead",
+      "file": "src/components/ui/Table",
+      "import_path": ""
+    },
+    {
+      "name": "TableCell",
+      "file": "src/components/ui/Table",
+      "import_path": ""
+    },
+    {
+      "name": "TableCaption",
+      "file": "src/components/ui/Table",
+      "import_path": ""
     },
     {
       "name": "Separator",
-      "file": "src/components/ui/Separator.tsx",
+      "file": "src/components/ui/Separator",
+      "import_path": "",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "enum",
+          "values": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        },
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
       "usage": "Use a restrained rule to distinguish adjacent content groups.",
-      "examples": [{ "label": "Content groups", "code": "<Separator />" }],
-      "antipatterns": ["Do not add separators when spacing already makes the grouping clear.", "Do not use decorative rules as interactive controls."]
+      "examples": [
+        {
+          "label": "Content groups",
+          "code": "\u003cSeparator /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not add separators when spacing already makes the grouping clear.",
+        "Do not use decorative rules as interactive controls."
+      ]
     },
     {
       "name": "Skeleton",
-      "file": "src/components/ui/Skeleton.tsx",
+      "file": "src/components/ui/Skeleton",
+      "import_path": "",
       "usage": "Use to reserve the shape of content while it loads and reduce layout movement.",
-      "examples": [{ "label": "Loading text", "code": "<Skeleton className=\"h-4 w-2/3\" />" }],
-      "antipatterns": ["Do not use for indefinite delays without an explanation.", "Do not announce decorative skeletons to assistive technology."]
+      "examples": [
+        {
+          "label": "Loading text",
+          "code": "\u003cSkeleton className=\"h-4 w-2/3\" /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not use for indefinite delays without an explanation.",
+        "Do not announce decorative skeletons to assistive technology."
+      ]
     },
     {
       "name": "Breadcrumb",
-      "file": "src/components/ui/Breadcrumb.tsx",
+      "file": "src/components/ui/Breadcrumb",
+      "import_path": "",
+      "props": [
+        {
+          "name": "items",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Breadcrumb"
+        }
+      ],
       "usage": "Use to show the current record's position in a hierarchy and provide routes back upward.",
-      "examples": [{ "label": "Practice record", "code": "<Breadcrumb items={[{ label: 'Practices', href: '/practices' }, { label: 'Arcadia Clinic' }]} />" }],
-      "antipatterns": ["Do not make the current page a link.", "Do not use breadcrumbs for unrelated page history."]
+      "examples": [
+        {
+          "label": "Practice record",
+          "code": "\u003cBreadcrumb items={[{ label: 'Practices', href: '/practices' }, { label: 'Arcadia Clinic' }]} /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not make the current page a link.",
+        "Do not use breadcrumbs for unrelated page history."
+      ]
+    },
+    {
+      "name": "Activity",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "ArrowRight",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "CalendarDays",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "Check",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "CheckCircle2",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "ChevronDown",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "CircleHelp",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "ClipboardCheck",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "Clock3",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "Download",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "FileText",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "HeartPulse",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "Microscope",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "PackageCheck",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "Plus",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "Search",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "Settings2",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "ShieldCheck",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "Stethoscope",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "Thermometer",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "UserRound",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    },
+    {
+      "name": "X",
+      "file": "src/components/ui/icons.ts",
+      "import_path": ""
+    }
+  ],
+  "assets": [
+    {
+      "file": "src/assets/logos/bailani-black.png",
+      "kind": "logo",
+      "format": "png"
+    },
+    {
+      "file": "src/assets/logos/bailani-colour.png",
+      "kind": "logo",
+      "format": "png"
+    },
+    {
+      "file": "src/assets/logos/bailani-white.png",
+      "kind": "logo",
+      "format": "png"
     }
   ]
 }
