@@ -70,7 +70,7 @@ export function ShowcaseShell({ children }: { children: ReactNode }) {
           </div>
         </header>
         {menuOpen && <div className="fixed inset-x-4 top-24 z-40 rounded-lg border border-border bg-card p-3 shadow-lg lg:hidden">{links}</div>}
-        <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-background">{children}</main>
+        <main className="min-h-0 flex-1 overflow-y-auto overscroll-none bg-background">{children}</main>
       </div>
     </div>
   );
