@@ -19,9 +19,14 @@ Stored in the requested public GitHub folder:
 - `../email-assets/helen-portrait.png` — 240 × 240 email-ready portrait
 - `../email-assets/hera-portrait.png` — 240 × 240 email-ready portrait
 
-The standalone HTML files are preview templates with root-relative `/email-assets/...` image paths. Email recipients cannot resolve those paths. In the showcase, enter a public HTTPS image folder and press **Check images**. Exports replace every image path with that folder, preserving each filename. Export buttons stay disabled until all four images load.
+The standalone HTML files are preview templates with root-relative `/email-assets/...` image paths. The showcase exports replace every image path with the raw GitHub folder, preserving each filename:
 
-The supplied GitHub screenshot shows a private repository: `public/` is just a folder name, not an access setting. Do not use private raw GitHub links, GitHub file pages, or editor preview links. Publish the website with public visitor access, then use its `/email-assets` folder, or host the same four files on an existing public website. This is separate from releasing the design system. Check each image in a private browser window without signing in.
+- https://raw.githubusercontent.com/unbranded-software/bailani-design-system/main/public/email-assets/bailani-logo.png
+- https://raw.githubusercontent.com/unbranded-software/bailani-design-system/main/public/email-assets/bailani-white-logo.png
+- https://raw.githubusercontent.com/unbranded-software/bailani-design-system/main/public/email-assets/helen-portrait.png
+- https://raw.githubusercontent.com/unbranded-software/bailani-design-system/main/public/email-assets/hera-portrait.png
+
+These links return “404: Not Found” while the repository is private. Make the repository public (GitHub → Settings → Danger Zone → Change visibility), then use **Check images** in the showcase to confirm all four load. Another public HTTPS image folder can be entered instead.
 
 **Copy signature HTML** and **Download snippet** provide only the outer `<table>` and its contents, including inline styles and absolute image URLs; this is the correct code for an HTML-aware signature editor. Do not include doctype, html, head, or body tags. **Copy for Gmail / Outlook** copies formatted HTML for pasting into a visual signature editor; do not paste source code there. **Download full HTML** is available for opening in a browser and copying the rendered signature as a fallback. Send a test email and check all images as a recipient.
 

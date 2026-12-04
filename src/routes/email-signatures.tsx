@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Copy, Download } from "lucide-react";
+import { Check, Copy, Download, ExternalLink } from "lucide-react";
 import { Alert, Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input } from "@/index";
-import { publicImageFolder, signatureExport } from "@/showcase/emailSignatureExport";
+import { emailImageFilenames, githubRawImageFolder, publicImageFolder, signatureExport } from "@/showcase/emailSignatureExport";
 import { CodeSnippet } from "@/showcase/ComponentSection";
 import { PageBody, PageHeader, ShowcaseShell } from "@/showcase/ShowcaseShell";
 
@@ -65,7 +65,7 @@ const signatures = [
 
 type Signature = (typeof signatures)[number];
 
-function SignatureCard({ signature, imageFolder, verified }: { signature: Signature; imageFolder: string; verified: boolean }) {
+function SignatureCard({ signature, imageFolder }: { signature: Signature; imageFolder: string }) {
   const [html, setHtml] = useState<string | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -90,7 +90,7 @@ function SignatureCard({ signature, imageFolder, verified }: { signature: Signat
   }, [signature.file, signature.filename]);
 
   const exported = html && publicImageFolder(imageFolder) ? signatureExport(html, imageFolder) : null;
-  const emailHtml = verified ? exported?.snippet ?? "" : "";
+  const emailHtml = exported?.snippet ?? "";
 
   const copyHtml = async (rendered = false) => {
     if (!emailHtml) return;
@@ -170,35 +170,38 @@ function SignatureCard({ signature, imageFolder, verified }: { signature: Signat
   );
 }
 
+type ImageStatus = "checking" | "loaded" | "failed";
+
+function loadImage(url: string) {
+  return new Promise<boolean>(resolve => {
+    const image = new Image();
+    const timeout = window.setTimeout(() => resolve(false), 10000);
+    const finish = (success: boolean) => { window.clearTimeout(timeout); resolve(success); };
+    image.onload = () => finish(image.naturalWidth > 0);
+    image.onerror = () => finish(false);
+    image.src = `${url}?check=${Date.now()}`;
+  });
+}
+
 function EmailSignaturesPage() {
-  const [imageFolder, setImageFolder] = useState("");
-  const [checkedFolder, setCheckedFolder] = useState("");
-  const [checking, setChecking] = useState(false);
-  const [checkError, setCheckError] = useState("");
-  useEffect(() => {
-    const folder = publicImageFolder(`${window.location.origin}/email-assets`);
-    if (folder) setImageFolder(folder);
-  }, []);
+  const [imageFolder, setImageFolder] = useState(githubRawImageFolder);
+  const [statuses, setStatuses] = useState<Record<string, ImageStatus>>({});
   const folder = publicImageFolder(imageFolder);
-  const verified = Boolean(folder && folder === checkedFolder);
-  const checkImages = async () => {
-    if (!folder) return;
-    setChecking(true);
-    setCheckedFolder("");
-    setCheckError("");
-    const filenames = ["bailani-logo.png", "bailani-white-logo.png", "helen-portrait.png", "hera-portrait.png"];
-    const results = await Promise.all(filenames.map(filename => new Promise<boolean>(resolve => {
-      const image = new Image();
-      const timeout = window.setTimeout(() => resolve(false), 10000);
-      const finish = (success: boolean) => { window.clearTimeout(timeout); resolve(success); };
-      image.onload = () => finish(image.naturalWidth > 0);
-      image.onerror = () => finish(false);
-      image.src = `${folder}/${filename}`;
-    })));
-    if (results.every(Boolean)) setCheckedFolder(folder);
-    else setCheckError(`Images could not load: ${filenames.filter((_, index) => !results[index]).join(", ")}. Check the public folder address and access permissions.`);
-    setChecking(false);
+  const checking = Object.values(statuses).includes("checking");
+  const allLoaded = emailImageFilenames.every(filename => statuses[filename] === "loaded");
+  const anyFailed = Object.values(statuses).includes("failed");
+
+  const checkImages = async (target = folder) => {
+    if (!target) return;
+    setStatuses(Object.fromEntries(emailImageFilenames.map(filename => [filename, "checking" as const])));
+    const results = await Promise.all(emailImageFilenames.map(filename => loadImage(`${target}/${filename}`)));
+    setStatuses(Object.fromEntries(emailImageFilenames.map((filename, index) => [filename, results[index] ? "loaded" as const : "failed" as const])));
   };
+
+  useEffect(() => {
+    void checkImages(publicImageFolder(githubRawImageFolder));
+  }, []);
+
   return (
     <ShowcaseShell>
       <PageBody>
@@ -207,27 +210,51 @@ function EmailSignaturesPage() {
           title="A consistent sign-off."
           description="Helen Bailanis Brown and Hera Stavrinos · Colour lockup, reversed navy, and classic light signatures."
         />
-        <Alert title="Public image hosting required" className="mt-8">
-          Your GitHub screenshot shows a private repository. A folder named public does not make its files public, and preview links require a login. Publish this website with public access or host the four images on an existing public website; releasing the design system alone does not host email images.
-        </Alert>
         <section className="mt-8 space-y-4 border-b border-border pb-8">
-          <label htmlFor="image-folder" className="text-sm font-semibold">Public HTTPS image folder</label>
+          <label htmlFor="image-folder" className="text-sm font-semibold">Image folder used in the signature code</label>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Input id="image-folder" type="url" value={imageFolder} onChange={event => { setImageFolder(event.target.value); setCheckError(""); }} aria-describedby="image-folder-help" />
-            <Button onClick={checkImages} disabled={!folder || checking} leftIcon={<Check />}>{checking ? "Checking images…" : "Check images"}</Button>
+            <Input id="image-folder" type="url" value={imageFolder} onChange={event => { setImageFolder(event.target.value); setStatuses({}); }} aria-describedby="image-folder-help" />
+            <Button type="button" onClick={() => void checkImages()} disabled={!folder || checking} leftIcon={<Check />}>{checking ? "Checking images…" : "Check images"}</Button>
           </div>
-          <p id="image-folder-help" className="text-sm text-muted-foreground">Use the published website address followed by /email-assets. Confirm each image also opens in a private browser window without signing in.</p>
-          {imageFolder && !folder && <Alert variant="destructive" title="Public HTTPS address needed">GitHub file pages, preview links, and local addresses cannot be used for recipients.</Alert>}
-          {checkError && <Alert variant="destructive" title="Images unavailable">{checkError}</Alert>}
-          {verified && <Alert title="All four images loaded">The export buttons now use this image folder. Send a test email to confirm recipient access.</Alert>}
+          <p id="image-folder-help" className="text-sm text-muted-foreground">Defaults to the raw GitHub folder for <code className="rounded-sm bg-muted px-1.5 py-0.5 text-xs text-foreground">public/email-assets</code> on the main branch. Every copy and download below uses this folder.</p>
+          {imageFolder && !folder && <Alert variant="destructive" title="Public HTTPS address needed">GitHub file pages, preview links, and local addresses cannot be used for recipients. Use a raw.githubusercontent.com address instead.</Alert>}
+          {folder && (
+            <div>
+              <h2 className="text-sm font-semibold">Raw image links</h2>
+              <ul className="mt-3 divide-y divide-border rounded-md border border-border">
+                {emailImageFilenames.map(filename => {
+                  const status = statuses[filename];
+                  return (
+                    <li key={filename} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                      <a href={`${folder}/${filename}`} target="_blank" rel="noreferrer" className="inline-flex min-w-0 items-center gap-2 break-all text-sm text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                        <ExternalLink className="size-4 shrink-0" aria-hidden="true" />
+                        {`${folder}/${filename}`}
+                      </a>
+                      {status && (
+                        <Badge variant={status === "loaded" ? "success" : status === "failed" ? "destructive" : "neutral"} className="shrink-0 self-start sm:self-auto">
+                          {status === "loaded" ? "Public" : status === "failed" ? "Not found" : "Checking…"}
+                        </Badge>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+          {allLoaded && <Alert variant="success" title="All four images are public">The signature code below will show these images to email recipients.</Alert>}
+          {anyFailed && !checking && (
+            <Alert variant="warning" title="GitHub is not sharing these images yet">
+              GitHub shows “404: Not Found” for raw links while the repository is private. To make them public, open the repository on GitHub, go to Settings → Danger Zone → Change visibility → Make public, then press Check images again. The code below already uses these links, so it will work as soon as the images are public.
+            </Alert>
+          )}
         </section>
         <div className="mt-10 space-y-10">
-          {signatures.map((signature) => <SignatureCard key={signature.id} signature={signature} imageFolder={imageFolder} verified={verified} />)}
+          {signatures.map((signature) => <SignatureCard key={signature.id} signature={signature} imageFolder={imageFolder} />)}
         </div>
         <section className="mt-12 border-t border-border pt-8">
           <h2 className="type-h3">Add a signature to your email</h2>
           <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-7 text-muted-foreground">
-            <li>Host the images publicly, enter the image folder above, and check the images.</li>
+            <li>Make the GitHub repository public (or enter another public image folder above), then press Check images until all four links show Public.</li>
             <li>Use only the table snippet in an HTML-aware editor—not the doctype, html, head, or body tags. For Gmail or Outlook’s visual signature editor, use Copy for Gmail / Outlook and paste the rendered signature, not source code.</li>
             <li>Paste the signature into your email client and send a test email to confirm that every image loads for a recipient.</li>
           </ol>

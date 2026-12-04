@@ -1,3 +1,9 @@
+/** Raw GitHub folder for the email images. It only works for recipients when the repository is public. */
+export const githubRawImageFolder =
+  "https://raw.githubusercontent.com/unbranded-software/bailani-design-system/main/public/email-assets";
+
+export const emailImageFilenames = ["bailani-logo.png", "bailani-white-logo.png", "helen-portrait.png", "hera-portrait.png"] as const;
+
 /** Reject image folders that are known to require an editor session. */
 export function publicImageFolder(value: string): string | null {
   try {
