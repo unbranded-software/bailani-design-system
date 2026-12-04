@@ -2,9 +2,13 @@
 
 ## HTML files
 
-### Brand-lockup variants
+### Colour-lockup variants
 - `helen-bailanis-brown-brand-lockup.html` — colour logo, full wordmark, and tagline above Helen’s details
+- `hera-stavrinos-brand-lockup.html` — the same colour lockup above Hera’s details
+
+### Reversed-navy variants
 - `hera-stavrinos-reversed-navy.html` — white logo, full wordmark, and tagline on Deep Navy Blue above Hera’s details
+- `helen-bailanis-brown-reversed-navy.html` — the same reversed-navy treatment above Helen’s details
 
 ### Classic light variants
 - `helen-bailanis-brown.html`
