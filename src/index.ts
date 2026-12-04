@@ -1,3 +1,5 @@
+import "./styles.css";
+
 export { cn } from "./lib/utils";
 export { BrandLogo } from "./components/ui/BrandLogo";
 export type { BrandLogoProps } from "./components/ui/BrandLogo";
