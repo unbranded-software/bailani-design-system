@@ -139,7 +139,7 @@ function ComponentsPage() {
           </ComponentSection>
 
           <ComponentSection id="breadcrumb" title="Breadcrumb" description="A compact path back through hierarchical records. The current page is announced and never rendered as a link." code={`<Breadcrumb items={[{ label: 'Practices', href: '/practices' }, { label: 'Arcadia Clinic' }]} />`}>
-            <Specimen label="Practice record path" className="min-h-32"><Breadcrumb items={[{ label: "Practices", href: "#practices" }, { label: "Arcadia Clinic", href: "#arcadia" }, { label: "Result BMT-1048" }]} /></Specimen>
+            <Specimen label="Practice record path" className="min-h-32 [&>div]:justify-start"><Breadcrumb items={[{ label: "Practices", href: "#practices" }, { label: "Arcadia Clinic", href: "#arcadia" }, { label: "Result BMT-1048" }]} /></Specimen>
           </ComponentSection>
 
 
