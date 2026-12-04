@@ -75,7 +75,7 @@ import { ArrowRight } from "@ws-ogzy5ia1llnsnim0s4pa/406952b7-6c67-4d29-92bb-45c
 import { Avatar } from "@ws-ogzy5ia1llnsnim0s4pa/406952b7-6c67-4d29-92bb-45c047e2f243"
 ```
 
-Use to identify a clinician or team member, with initials as a reliable fallback.
+Use to identify a clinician or team member, with initials as a reliable fallback. Choose sm for compact identity cues, md for everyday team listings, and lg for prominent profile displays.
 
 **Props:**
 
@@ -213,6 +213,37 @@ _Primary action_
 import { CalendarDays } from "@ws-ogzy5ia1llnsnim0s4pa/406952b7-6c67-4d29-92bb-45c047e2f243"
 ```
 
+### CallToAction
+
+```ts
+import { CallToAction } from "@ws-ogzy5ia1llnsnim0s4pa/406952b7-6c67-4d29-92bb-45c047e2f243"
+```
+
+Use a full-width call-to-action band at a meaningful transition to invite the reader to a clear next step. Supply one primary action and, when needed, one quieter secondary action.
+
+**Props:**
+
+| Prop | Type | Default |
+|---|---|---|
+| `variant` | secondary · outline | `secondary` |
+| `size` | compact · comfortable | `comfortable` |
+| `title` | any | `—` |
+| `eyebrow` | any | `—` |
+| `actions` | any | `—` |
+
+**Examples:**
+
+_Explore colour foundations_
+```tsx
+<CallToAction eyebrow="Bring clarity to care" title="Confidence without distraction" actions={<a href="/colors" className={buttonVariants()}>Explore colour foundations</a>}><p>Keep results clear and the next step visible.</p></CallToAction>
+```
+
+**Avoid:**
+
+- Do not wrap the band inside a card or make the whole section clickable.
+- Do not supply multiple competing primary actions or links without a real destination.
+- Do not hardcode theme colours or use generic action labels such as Click here.
+
 ### Card
 
 ```ts
@@ -287,12 +318,13 @@ import { CheckCircle2 } from "@ws-ogzy5ia1llnsnim0s4pa/406952b7-6c67-4d29-92bb-4
 import { Checkbox } from "@ws-ogzy5ia1llnsnim0s4pa/406952b7-6c67-4d29-92bb-45c047e2f243"
 ```
 
-Use for independent choices and explicit review confirmations.
+Use for independent choices and explicit review confirmations. Circular controls default to medium size with a prominent checkmark; use size sm or lg when the surrounding layout calls for a different scale.
 
 **Props:**
 
 | Prop | Type | Default |
 |---|---|---|
+| `size` | sm · md · lg | `md` |
 | `label` | string | `—` |
 | `description` | string | `—` |
 
@@ -300,13 +332,14 @@ Use for independent choices and explicit review confirmations.
 
 _Quality review_
 ```tsx
-<Checkbox label="I reviewed the quality control record" />
+<Checkbox size="md" label="I reviewed the quality control record" />
 ```
 
 **Avoid:**
 
 - Do not use for an immediate setting that needs a switch.
 - Do not use for mutually exclusive choices.
+- Do not enable a disabled control for visual consistency; disabled controls retain the same shape and scale.
 
 ### ChevronDown
 
@@ -564,7 +597,7 @@ import { Stethoscope } from "@ws-ogzy5ia1llnsnim0s4pa/406952b7-6c67-4d29-92bb-45
 import { Switch } from "@ws-ogzy5ia1llnsnim0s4pa/406952b7-6c67-4d29-92bb-45c047e2f243"
 ```
 
-Use for a setting that takes effect immediately and has a clear on/off state.
+Use for a setting that takes effect immediately and has a clear on/off state. The thumb stays within its track, moving left when off and right when on; disabled switches preserve the same geometry without accepting changes.
 
 **Props:**
 
@@ -587,6 +620,7 @@ _Reminders_
 
 - Do not use when a separate save action is required.
 - Do not leave the setting without a visible label.
+- Do not override thumb position with custom translation or allow disabled switches to change state.
 
 ### Table
 

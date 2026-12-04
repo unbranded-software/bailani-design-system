@@ -63,6 +63,8 @@ Typography classes (`font-*` for families, `text-*` for sizes):
 | `text-h2--line-height` | `--text-h2--line-height` |
 | `text-h3` | `--text-h3` |
 | `text-h3--line-height` | `--text-h3--line-height` |
+| `text-h4` | `--text-h4` |
+| `text-h4--line-height` | `--text-h4--line-height` |
 
 ## Spacing
 

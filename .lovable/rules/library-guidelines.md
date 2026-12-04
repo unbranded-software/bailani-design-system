@@ -4,7 +4,7 @@
 
 The design system exports these components — import them from `@ws-ogzy5ia1llnsnim0s4pa/406952b7-6c67-4d29-92bb-45c047e2f243` and compose them before building anything from scratch:
 
-`Accordion`, `Activity`, `Alert`, `ArrowRight`, `Avatar`, `Badge`, `BrandLogo`, `Breadcrumb`, `Button`, `CalendarDays`, `CardContent`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `Card`, `CheckCircle2`, `Check`, `Checkbox`, `ChevronDown`, `CircleHelp`, `ClipboardCheck`, `Clock3`, `Dialog`, `Download`, `FileText`, `HeartPulse`, `Input`, `Microscope`, `PackageCheck`, `Plus`, `Progress`, `Search`, `Select`, `Separator`, `Settings2`, `ShieldCheck`, `Skeleton`, `Stethoscope`, `Switch`, `TableBody`, `TableCaption`, `TableCell`, `TableHead`, `TableHeader`, `TableRow`, `Table`, `Tabs`, `Textarea`, `Thermometer`, `UserRound`, `X`
+`Accordion`, `Activity`, `Alert`, `ArrowRight`, `Avatar`, `Badge`, `BrandLogo`, `Breadcrumb`, `Button`, `CalendarDays`, `CallToAction`, `CardContent`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `Card`, `CheckCircle2`, `Check`, `Checkbox`, `ChevronDown`, `CircleHelp`, `ClipboardCheck`, `Clock3`, `Dialog`, `Download`, `FileText`, `HeartPulse`, `Input`, `Microscope`, `PackageCheck`, `Plus`, `Progress`, `Search`, `Select`, `Separator`, `Settings2`, `ShieldCheck`, `Skeleton`, `Stethoscope`, `Switch`, `TableBody`, `TableCaption`, `TableCell`, `TableHead`, `TableHeader`, `TableRow`, `Table`, `Tabs`, `Textarea`, `Thermometer`, `UserRound`, `X`
 
 Per-component details (import stanzas, props, variants, examples) live in `.lovable/rules/libraries/{slug}/components.md` — on disk, not auto-loaded. Read that file or the component source when the name alone isn't enough.
 

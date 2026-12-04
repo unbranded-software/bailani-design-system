@@ -2,7 +2,7 @@
   "meta": {
     "name": "Bailani Design System",
     "package": "@ws-ogzy5ia1llnsnim0s4pa/406952b7-6c67-4d29-92bb-45c047e2f243",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system",
@@ -11,13 +11,13 @@
     ],
     "source_type": "local",
     "source_manifest": {
-      "#enrichment": "4e9e680c92bd16520cb7c557c954343ac43488e79015f6101b16cee001517f44",
+      "#enrichment": "eb960f8d9a1d3ef835192db3204afd1ddb254e0e8195d655623aac17cb880138",
       ".dsignore": "2c7d76468c15bc0f1499420154f01ae3",
       ".gitignore": "6059213806e442947666752f3db6bfdc",
       ".lovable/meta.yaml": "8794970d6049858cc148d2b86f7a2b22",
       ".lovable/sources.yaml": "d60f4c15e1261caabb4a28841c7246e9",
-      ".lovable/system.md": "1813754f1d1a98dc34b9509efe8e8a51",
-      "AGENTS.md": "8b3f5d4676d681b823b439ee462e4feb",
+      ".lovable/system.md": "1e9bb1ecd91e8e4bd2932a8833096238",
+      "AGENTS.md": "3cb1724062060a7ec660d47ed12e0c78",
       "README.md": "d19675c449605f23c7cfa133c69b398b",
       "bunfig.toml": "25f4c8696b22b0943db7191e0cdf7942",
       "eslint.config.js": "1b68885bb513c6396cb8f0606bbd892b",
@@ -36,7 +36,7 @@
       "public/email-signatures/hera-stavrinos-reversed-navy.html": "5082c068f229862e7412bb09b2872d46",
       "public/email-signatures/hera-stavrinos.html": "1304b00e7cbac5f8854a39d9e3210e65",
       "public/favicon.png": "71e4d8057f16001f86507efbb68f099f",
-      "roadmap.md": "2caea72d472eee73b7cb986577b96af3",
+      "roadmap.md": "d5988cadd978e8c85bc598a3410b2f6e",
       "src/assets/email/bailani-logo.png.asset.json": "0ed7cecd6b98f312fdc134513b89239b",
       "src/assets/email/bailani-white-logo.png.asset.json": "b3a55bd4a72d3c5a0c47ea20ea9842ea",
       "src/assets/email/helen-portrait.png.asset.json": "a720facfefe8128726796764b8543202",
@@ -46,25 +46,26 @@
       "src/assets/logos/bailani-white.png": "9f050b1fa0bc53f06a5018b8de7e6ee0",
       "src/components/ui/Accordion.tsx": "7a105bbe03b5384334a565d0f3c954b0",
       "src/components/ui/Alert.tsx": "a7f844392f8c490e67b008991f4c6f8e",
-      "src/components/ui/Avatar.tsx": "baaaff75f169d62b56d95b9ce07efdc3",
+      "src/components/ui/Avatar.tsx": "d5043e2268c182fdb63f0ceb7f9d443f",
       "src/components/ui/Badge.tsx": "7042ae99b72055c981615af4737f6f2f",
       "src/components/ui/BrandLogo.tsx": "903f6be26d1127577e7f91e197b66fcc",
       "src/components/ui/Breadcrumb.tsx": "23133fb52c72f27c5e9248f41cede4b7",
       "src/components/ui/Button.tsx": "70548826d397e32ce1df2244470aeab6",
+      "src/components/ui/CallToAction.tsx": "3e32a3362d3dc5053bee628e4a4ce185",
       "src/components/ui/Card.tsx": "7410e6f018ff8f22b76a17c0e53e872e",
-      "src/components/ui/Checkbox.tsx": "7322e1e2eb40817da61ddeb9d42b3938",
+      "src/components/ui/Checkbox.tsx": "2e87234672c903110f8c727d3047a024",
       "src/components/ui/Dialog.tsx": "a3140e86798302f1ae63a04c58e4eb06",
       "src/components/ui/Input.tsx": "2d8b047ccd74099ca421862494a5cebf",
       "src/components/ui/Progress.tsx": "e318dda8670d05720ace3b131b48a353",
       "src/components/ui/Select.tsx": "5c1f9b5d7d1b7f6c6d08e2d4a0898dbe",
       "src/components/ui/Separator.tsx": "8e90697a7e76997305cdde93f7abba6a",
       "src/components/ui/Skeleton.tsx": "6ceab2af0c236bf143f977ae6de2ddae",
-      "src/components/ui/Switch.tsx": "8176353507273a0f26584cbf5eab2bac",
+      "src/components/ui/Switch.tsx": "7c1c83a12b60363ad249bd234ac2efd3",
       "src/components/ui/Table.tsx": "8b0839d499d169336b4760cf5fc0bed7",
       "src/components/ui/Tabs.tsx": "09e2fafa425d98fa9b1df98b6e502ed7",
       "src/components/ui/Textarea.tsx": "78b6a6836777778184541e4deaeb5029",
       "src/components/ui/icons.ts": "0f54550aeaff3b8406efc7401ee8fc30",
-      "src/index.ts": "fc0a2cf03445f24df4c734d58aee9d32",
+      "src/index.ts": "442d18f5d4f1124f3f62b711e7c22376",
       "src/lib/utils.ts": "d9837f38cc05303254571985e3164050",
       "src/mockup-preview.d.ts": "ae9d81e2b8514e13fd59b5b6bece9a64",
       "src/routeTree.gen.ts": "5ce0d050fdef2e5b3332efa61265af7a",
@@ -72,17 +73,18 @@
       "src/routes/[__component].preview.$.tsx": "e63e4b151fa738d36cb24710d2dbea18",
       "src/routes/[__mockup].preview.$.tsx": "bc9ea23fc46521b323ef461c9e77ff48",
       "src/routes/__root.tsx": "e35d98edad5fa906d2806eaa58a5e560",
-      "src/routes/colors.tsx": "9dcd93aac1fa16c21253ab97ea979087",
-      "src/routes/components.tsx": "548eaf6fc99a655d8e2c794f140da685",
+      "src/routes/colors.tsx": "2678102156ec71f92e26459b0549898b",
+      "src/routes/components.tsx": "ed1d1e6fabf1ae105522123c59057fd5",
       "src/routes/email-signatures.tsx": "0efd2364a2e0dc57328782b5d8461a38",
       "src/routes/icons.tsx": "d05adf2eeb17eced9ea9114042e65087",
-      "src/routes/index.tsx": "b39f71fadfaca2f941dc96f9bc55eb11",
-      "src/routes/typography.tsx": "038fe3912e6571cc39f9a98dec5ee3a2",
+      "src/routes/index.tsx": "a67cf54cd7ed4fb1ee0bdf1272975315",
+      "src/routes/typography.tsx": "3ec7a2dc56501c94d42f89d7fd0fd3ef",
       "src/showcase/ComponentSection.tsx": "afabefd33a28054742979b111dbd0572",
-      "src/showcase/ShowcaseShell.tsx": "2db3dbfdce2690bbc169068ba88ff37e",
+      "src/showcase/ShowcaseShell.tsx": "881816a5ca74374f979dcafd3bbdbcdc",
       "src/showcase/emailSignatureExport.test.ts": "bac483c73b4ae5369ba44acfb7f8fc8a",
       "src/showcase/emailSignatureExport.ts": "7046184b824bcde691405d76f2cbb6a5",
-      "src/styles.css": "81af547e14f87dc7a697dc7d45aa2e6f",
+      "src/showcase/selection-controls.test.py": "75785b83a7b29d1e97ee71de97b7e514",
+      "src/styles.css": "7ebb794c4fb30ae34c29e5785b5586d9",
       "tsconfig.json": "994abf64c2b9f78b568879f80ed0170e",
       "vite.config.ts": "3fa30a9c7d774713d4f02f08596d3889",
       "wrangler.jsonc": "680b897d48e44bcc65fe437c29b38f3b"
@@ -373,6 +375,16 @@
       {
         "name": "--text-h3--line-height",
         "raw": "1.3",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h4",
+        "raw": "1.125rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h4--line-height",
+        "raw": "1.4",
         "source": "src/styles.css"
       }
     ],
@@ -724,6 +736,16 @@
       "import_path": "",
       "props": [
         {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
           "name": "label",
           "type": "string",
           "required": true
@@ -731,11 +753,6 @@
         {
           "name": "description",
           "type": "string"
-        },
-        {
-          "name": "size",
-          "type": "\"sm\" | \"md\" | \"lg\"",
-          "default": "md"
         }
       ],
       "usage": "Use for independent choices and explicit review confirmations. Circular controls default to medium size with a prominent checkmark; use size sm or lg when the surrounding layout calls for a different scale.",
@@ -971,28 +988,6 @@
       ]
     },
     {
-      "name": "CallToAction",
-      "file": "src/components/ui/CallToAction",
-      "import_path": "",
-      "props": [
-        { "name": "title", "type": "ReactNode", "required": true },
-        { "name": "eyebrow", "type": "ReactNode" },
-        { "name": "children", "type": "ReactNode" },
-        { "name": "actions", "type": "ReactNode", "required": true },
-        { "name": "variant", "type": "enum", "values": ["secondary", "outline"], "default": "secondary" },
-        { "name": "size", "type": "enum", "values": ["compact", "comfortable"], "default": "comfortable" }
-      ],
-      "usage": "Use a full-width call-to-action band at a meaningful transition to invite the reader to a clear next step. Supply one primary action and, when needed, one quieter secondary action.",
-      "examples": [
-        { "label": "Explore colour foundations", "code": "<CallToAction eyebrow=\"Bring clarity to care\" title=\"Confidence without distraction\" actions={<a href=\"/colors\" className={buttonVariants()}>Explore colour foundations</a>}><p>Keep results clear and the next step visible.</p></CallToAction>" }
-      ],
-      "antipatterns": [
-        "Do not wrap the band inside a card or make the whole section clickable.",
-        "Do not supply multiple competing primary actions or links without a real destination.",
-        "Do not hardcode theme colours or use generic action labels such as Click here."
-      ]
-    },
-    {
       "name": "Avatar",
       "file": "src/components/ui/Avatar",
       "import_path": "",
@@ -1031,6 +1026,57 @@
       "antipatterns": [
         "Do not use decorative images without meaningful alternative text.",
         "Do not use avatars as unlabeled interactive controls."
+      ]
+    },
+    {
+      "name": "CallToAction",
+      "file": "src/components/ui/CallToAction",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "secondary",
+            "outline"
+          ],
+          "default": "secondary"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "compact",
+            "comfortable"
+          ],
+          "default": "comfortable"
+        },
+        {
+          "name": "title",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "eyebrow",
+          "type": "any"
+        },
+        {
+          "name": "actions",
+          "type": "any",
+          "required": true
+        }
+      ],
+      "usage": "Use a full-width call-to-action band at a meaningful transition to invite the reader to a clear next step. Supply one primary action and, when needed, one quieter secondary action.",
+      "examples": [
+        {
+          "label": "Explore colour foundations",
+          "code": "\u003cCallToAction eyebrow=\"Bring clarity to care\" title=\"Confidence without distraction\" actions={\u003ca href=\"/colors\" className={buttonVariants()}\u003eExplore colour foundations\u003c/a\u003e}\u003e\u003cp\u003eKeep results clear and the next step visible.\u003c/p\u003e\u003c/CallToAction\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not wrap the band inside a card or make the whole section clickable.",
+        "Do not supply multiple competing primary actions or links without a real destination.",
+        "Do not hardcode theme colours or use generic action labels such as Click here."
       ]
     },
     {
