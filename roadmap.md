@@ -17,3 +17,5 @@
 - [ ] Verify recipient-accessible images after a public website address is available (blocked: site unpublished and GitHub repository private)
 
 - [x] Move Composition to Overview and add patient-result and laboratory-readiness examples
+
+- [x] Enrich Overview with contextual typography, editorial quotations, inline styles, and curated icons

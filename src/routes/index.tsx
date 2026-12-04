@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Microscope, ShieldCheck, Stethoscope } from "lucide-react";
+import { ArrowRight, CheckCircle2, ClipboardCheck, HeartPulse, Microscope, PackageCheck, ShieldCheck, Stethoscope } from "lucide-react";
 import {
   Accordion, Alert, Avatar, Badge, BrandLogo, Button, buttonVariants, Card,
   CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Checkbox,
@@ -40,7 +40,7 @@ function OverviewPage() {
               <BrandLogo variant="white" size="lg" showTagline />
               <p className="eyebrow mt-16 text-steel">The Bailani interface language</p>
               <h1 className="type-display mt-6 max-w-4xl">Precision,<br />made visible.</h1>
-              <p className="mt-8 max-w-xl text-base leading-8 text-white/75">A calm, rigorous design system for medical technology—built to make complex information clear and every interaction feel assured.</p>
+              <p className="mt-8 max-w-xl text-lead leading-7 text-white/75">A calm, rigorous design system for medical technology—built to make complex information clear and every interaction feel assured.</p>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link to="/components" className={cn(buttonVariants({ size: "lg" }), "bg-white text-navy hover:bg-secondary dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90")}>Explore components <ArrowRight /></Link>
                 <Link to="/colors" className={cn(buttonVariants({ variant: "ghost", size: "lg" }), "border border-white/25 text-white hover:bg-white/10 hover:text-white dark:border-primary/40 dark:text-primary dark:hover:bg-primary/10 dark:hover:text-primary")}>View foundations</Link>
@@ -71,9 +71,23 @@ function OverviewPage() {
           </div>
         </section>
         <section className="px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
-          <div className="max-w-2xl"><p className="eyebrow text-steel">Our values, expressed</p><h2 className="type-h1 mt-4">Technology with a human pulse.</h2><p className="mt-5 text-base leading-7 text-muted-foreground">The system translates Bailani’s promise into three practical design principles.</p></div>
+          <div className="max-w-2xl"><p className="eyebrow text-steel">Our values, expressed</p><h2 className="type-h1 mt-4">Technology with a human pulse.</h2><p className="mt-5 text-lead leading-7 text-muted-foreground">The system translates Bailani’s promise into three practical design principles.</p></div>
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {foundations.map(({ number, title, text, icon: Icon }) => <Card key={title} className="group transition-colors hover:border-steel"><CardContent className="p-8"><div className="flex items-center justify-between"><span className="font-display text-sm text-steel">{number}</span><Icon className="size-6 text-steel" /></div><h3 className="type-h3 mt-12">{title}</h3><p className="mt-4 text-sm leading-7 text-muted-foreground">{text}</p></CardContent></Card>)}
+          </div>
+        </section>
+        <section className="border-y border-border px-6 py-16 sm:px-10 lg:px-16">
+          <div className="grid items-start gap-12 xl:grid-cols-2">
+            <div>
+              <p className="eyebrow text-steel">Closer to the patient</p>
+              <h2 className="type-h2 mt-4">Clarity at every step.</h2>
+              <p className="mt-6 text-lead leading-7">Good care begins with information that is easy to find, understand, and act on.</p>
+              <p className="type-body mt-4 text-muted-foreground">From the first sample check to the final review, every detail belongs to a larger story: helping the practice team work with confidence while keeping the patient at the centre.</p>
+            </div>
+            <div className="xl:pt-8">
+              <blockquote className="border-l-2 border-steel pl-6 font-display text-2xl leading-9">“Precision in every result. Quality in every decision. Together, we bring confidence to care.”</blockquote>
+              <p className="mt-6 pl-6 text-caption text-muted-foreground">The Bailani commitment · Precision, quality, wellbeing</p>
+            </div>
           </div>
         </section>
         <section className="px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
@@ -82,12 +96,22 @@ function OverviewPage() {
             <div className="rounded-lg bg-primary p-8 text-primary-foreground"><p className="eyebrow opacity-75">Primary pairing</p><h3 className="type-h3 mt-4">Trust at the point of care</h3><p className="mt-3 text-sm leading-6 opacity-80">Primary foreground on primary background.</p></div>
             <div className="rounded-lg bg-secondary p-8 text-secondary-foreground"><p className="eyebrow text-steel">Secondary pairing</p><h3 className="type-h3 mt-4">Improved Patient Experience</h3><p className="mt-3 text-sm leading-6 opacity-80">Secondary foreground on secondary background.</p></div>
           </div>
+          <div className="mt-8 max-w-2xl"><h3 className="type-h3">Confidence without distraction</h3><p className="type-body mt-3 text-muted-foreground">A clear result, a quiet supporting note, and a visible status each have a different role. Together they make the important information easy to recognise without overwhelming the person reading it.</p><p className="mt-4 text-caption text-muted-foreground">Explore the <Link to="/colors" className="font-medium text-primary underline decoration-steel underline-offset-4">colour foundations</Link> behind these pairings.</p></div>
         </section>
-          <section className="border-t border-border px-6 py-20 sm:px-10 lg:px-16 lg:py-24"><p className="eyebrow text-steel">Composition</p><h2 className="type-h2 mt-3">Care in practice.</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Quality control, patient results, and laboratory readiness brought together with clear hierarchy and purposeful detail.</p>
-            <div className="mt-10"><h3 className="eyebrow mb-4 text-steel">Quality control entry</h3><Card className="max-w-3xl"><CardHeader><div className="flex items-start justify-between gap-4"><div><CardTitle>New quality control record</CardTitle><CardDescription>Arcadia Specialist Clinic · Afinion 2</CardDescription></div><ShieldCheck className="size-6 text-steel" /></div></CardHeader><CardContent className="grid gap-5 sm:grid-cols-2"><Input label="Control lot" placeholder="e.g. QC-2026-041" required /><Select label="Control level" options={[{ value: "normal", label: "Normal" }, { value: "pathological", label: "Pathological" }]} /><div className="sm:col-span-2"><Textarea label="Observations" placeholder="Record anything relevant to this run" /></div><div className="sm:col-span-2"><Checkbox label="I confirm the control result has been reviewed" description="This confirmation is recorded in the quality log" /></div></CardContent><CardFooter className="flex-wrap justify-end"><Button variant="outline">Save draft</Button><Button rightIcon={<ArrowRight />}>Continue to review</Button></CardFooter></Card></div>
+          <section className="border-t border-border px-6 py-20 sm:px-10 lg:px-16 lg:py-24"><p className="eyebrow text-steel">Composition</p><h2 className="type-h2 mt-3">Care in practice.</h2><p className="mt-4 max-w-2xl text-lead leading-7 text-muted-foreground">Quality control, patient results, and laboratory readiness brought together with clear hierarchy and purposeful detail.</p>
+            <div id="quality-entry" className="mt-10 scroll-mt-8"><p className="eyebrow text-steel">Quality control entry</p><h3 className="type-h3 mt-3">A dependable start to patient testing</h3><p className="type-body mt-3 mb-6 max-w-2xl text-muted-foreground">A control record connects the lot, control level, and observations in one place, keeping the review beside the work it supports.</p><Card className="max-w-3xl"><CardHeader><div className="flex items-start justify-between gap-4"><div><CardTitle>New quality control record</CardTitle><CardDescription>Arcadia Specialist Clinic · Afinion 2</CardDescription></div><ShieldCheck className="size-6 text-steel" /></div></CardHeader><CardContent className="grid gap-5 sm:grid-cols-2"><Input label="Control lot" placeholder="e.g. QC-2026-041" required /><Select label="Control level" options={[{ value: "normal", label: "Normal" }, { value: "pathological", label: "Pathological" }]} /><div className="sm:col-span-2"><Textarea label="Observations" placeholder="Record anything relevant to this run" /></div><div className="sm:col-span-2"><Checkbox label="I confirm the control result has been reviewed" description="This confirmation is recorded in the quality log" /></div></CardContent><CardFooter className="flex-wrap justify-end"><Button variant="outline">Save draft</Button><Button rightIcon={<ArrowRight />}>Continue to review</Button></CardFooter></Card></div>
+          <div className="my-12 border-y border-border py-10">
+            <h3 className="type-h3">From preparation to review</h3>
+            <p className="type-body mt-3 max-w-2xl text-muted-foreground">A connected workflow keeps the sample, the result, and the practice team in view.</p>
+            <ol className="mt-8 grid gap-8 lg:grid-cols-3">
+              <li><ClipboardCheck aria-hidden="true" className="size-6 text-steel" /><h4 className="type-h4 mt-4 font-semibold">01 · Prepare with care</h4><p className="type-body mt-3 text-muted-foreground">Confirm sample identifiers and check the <a href="#quality-entry" className="font-medium text-primary underline decoration-steel underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">quality control record</a>. Keep the lot reference, such as <code className="rounded-sm bg-muted px-1.5 py-1 font-mono text-xs text-foreground">QC-2026-041</code>, with the run.</p></li>
+              <li><HeartPulse aria-hidden="true" className="size-6 text-steel" /><h4 className="type-h4 mt-4 font-semibold">02 · Keep the result clear</h4><p className="type-body mt-3 text-muted-foreground">Bring the assay, units, and verification status together. Supporting details remain close at hand without competing with the result.</p></li>
+              <li><PackageCheck aria-hidden="true" className="size-6 text-steel" /><h4 className="type-h4 mt-4 font-semibold">03 · Support the next shift</h4><p className="type-body mt-3 text-muted-foreground">Review consumables, record outstanding checks, and leave a clear handover for the next person in the testing room.</p></li>
+            </ol>
+          </div>
           <div className="mt-12 grid items-start gap-8 xl:grid-cols-2">
             <div className="min-w-0">
-              <h3 className="eyebrow mb-4 text-steel">Patient result review</h3>
+              <p className="eyebrow text-steel">Patient result review</p><h3 className="type-h3 mt-3">The result, in context</h3><p className="type-body mt-3 mb-6 text-muted-foreground">A concise summary leads with the measurement. Quality checks and the review history stay within reach.</p>
               <Card>
                 <CardHeader>
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -107,7 +131,7 @@ function OverviewPage() {
               </Card>
             </div>
             <div className="min-w-0">
-              <h3 className="eyebrow mb-4 text-steel">Laboratory readiness</h3>
+              <p className="eyebrow text-steel">Laboratory readiness</p><h3 className="type-h3 mt-3">Ready for the day ahead</h3><p className="type-body mt-3 mb-6 text-muted-foreground">Completed checks and outstanding tasks give the team a shared view of what is ready and what still needs attention.</p>
               <Card>
                 <CardHeader><div className="flex flex-wrap items-start justify-between gap-3"><div><CardTitle>Morning readiness review</CardTitle><CardDescription>Hatfield Family Practice · Testing room 02</CardDescription></div><Badge variant="warning">Review pending</Badge></div></CardHeader>
                 <CardContent className="space-y-6">
@@ -123,6 +147,12 @@ function OverviewPage() {
                 </CardContent>
               </Card>
             </div>
+          </div>
+        </section>
+        <section className="border-t border-border px-6 py-16 sm:px-10 lg:px-16">
+          <div className="grid gap-12 xl:grid-cols-2">
+            <div><p className="eyebrow text-steel">People behind the process</p><h2 className="type-h2 mt-4">Better together.</h2><p className="mt-6 text-lead leading-7">Technology supports care. People bring the judgement, attention, and compassion that give it meaning.</p><blockquote className="mt-8 border-l-2 border-steel pl-6 font-display text-2xl leading-9">“Our values. Our promise. Better together.”</blockquote></div>
+            <div><h3 className="type-h3">Every detail has a purpose</h3><p className="type-body mt-4 text-muted-foreground">The most useful record tells a clear story: what was checked, who reviewed it, and what happens next. <strong className="font-semibold text-foreground">Clear language matters</strong> as much as a clear result.</p><ul className="mt-6 list-disc space-y-3 pl-5 type-body text-muted-foreground"><li>Keep the main result easy to identify.</li><li>Give supporting notes the context they need.</li><li>Make outstanding actions visible to the team.</li></ul><Separator className="my-8" /><p className="text-caption text-muted-foreground">The records above are illustrative examples, not patient data.</p><div className="mt-6 flex flex-wrap gap-x-6 gap-y-3"><Link to="/typography" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "px-0")}>Explore typography <ArrowRight aria-hidden="true" /></Link><Link to="/icons" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "px-0")}>Explore iconography <ArrowRight aria-hidden="true" /></Link></div></div>
           </div>
         </section>
       </PageBody>
