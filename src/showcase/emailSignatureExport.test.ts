@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { githubRawImageFolder, publicImageFolder, signatureExport } from "./emailSignatureExport";
+import { githubRawImageFolder, publicImageFolder, signatureExport, signaturePreviewDocument } from "./emailSignatureExport";
 
 test("private GitHub pages and session-gated previews are not image folders", () => {
   assert.equal(publicImageFolder("https://github.com/unbranded-software/bailani-design-system/tree/main/public/email-assets"), null);
@@ -23,4 +23,24 @@ test("the default export folder is the raw GitHub email-assets folder", () => {
   assert.equal(publicImageFolder(githubRawImageFolder), "https://raw.githubusercontent.com/unbranded-software/bailani-design-system/main/public/email-assets");
   const result = signatureExport('<table><img src="/email-assets/hera-portrait.png"></table>', githubRawImageFolder);
   assert.equal(result.snippet, '<table><img src="https://raw.githubusercontent.com/unbranded-software/bailani-design-system/main/public/email-assets/hera-portrait.png"></table>');
+});
+
+const themedSource = '<html><head><style data-signature-dark-mode>@media (prefers-color-scheme: dark) {/* DARK MODE START */.email-page { background:#0b1c33 !important; }/* DARK MODE END */}</style></head><body class="email-page"><table class="email-signature"><tr><td>Signature</td></tr></table></body></html>';
+
+test("the snippet keeps dark-mode CSS without document chrome", () => {
+  const result = signatureExport(themedSource, "https://example.com/email-assets");
+  assert.ok(result.snippet.startsWith("<style data-signature-dark-mode>"));
+  assert.ok(result.snippet.includes("prefers-color-scheme: dark"));
+  assert.ok(result.snippet.endsWith("</table>"));
+  assert.equal(result.snippet.includes("<html"), false);
+  assert.equal(result.snippet.includes("<body"), false);
+});
+
+test("preview themes follow the showcase toggle instead of the operating system", () => {
+  const light = signaturePreviewDocument(themedSource, false);
+  const dark = signaturePreviewDocument(themedSource, true);
+  assert.equal(light.includes("data-signature-dark-mode"), false);
+  assert.equal(light.includes(".email-page {"), false);
+  assert.equal(dark.includes("prefers-color-scheme"), false);
+  assert.ok(dark.includes("<style>.email-page { background:#0b1c33 !important; }</style>"));
 });

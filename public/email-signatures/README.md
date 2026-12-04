@@ -28,6 +28,10 @@ The standalone HTML files are preview templates with root-relative `/email-asset
 
 These links return “404: Not Found” while the repository is private. Make the repository public (GitHub → Settings → Danger Zone → Change visibility), then use **Check images** in the showcase to confirm all four load. Another public HTTPS image folder can be entered instead.
 
-**Copy signature HTML** and **Download snippet** provide only the outer `<table>` and its contents, including inline styles and absolute image URLs; this is the correct code for an HTML-aware signature editor. Do not include doctype, html, head, or body tags. **Copy for Gmail / Outlook** copies formatted HTML for pasting into a visual signature editor; do not paste source code there. **Download full HTML** is available for opening in a browser and copying the rendered signature as a fallback. Send a test email and check all images as a recipient.
+**Copy signature HTML** and **Download snippet** provide a small dark-mode `<style>` block followed by the outer `<table>` and its contents, including inline styles and absolute image URLs; this is the correct code for an HTML-aware signature editor. Do not include doctype, html, head, or body tags. **Copy for Gmail / Outlook** copies formatted HTML for pasting into a visual signature editor; do not paste source code there. **Download full HTML** is available for opening in a browser and copying the rendered signature as a fallback. Send a test email and check all images as a recipient.
+
+## Light and dark modes
+
+Showcase previews follow the design-system theme toggle. The exported HTML also includes `prefers-color-scheme` rules for email apps that preserve style blocks: light signatures use dark navy surfaces and swap the colour symbol for the original white artwork, while the reversed signature adopts a deeper navy surface. Email apps that strip style blocks retain the readable light presentation. Test the received message in each email app you use; dark-mode rendering is controlled by the email client.
 
 No telephone number, email address, postal address, or website link has been invented. Those can be added when supplied.

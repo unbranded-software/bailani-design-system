@@ -16,6 +16,17 @@ export function publicImageFolder(value: string): string | null {
   }
 }
 
+const darkStylePattern = /<style data-signature-dark-mode>[\s\S]*?<\/style>/;
+const darkRulesPattern = /\/\* DARK MODE START \*\/([\s\S]*?)\/\* DARK MODE END \*\//;
+
+/** Force the preview to follow the showcase toggle rather than the operating system. */
+export function signaturePreviewDocument(source: string, dark: boolean) {
+  const preview = source.replace(darkStylePattern, "");
+  if (!dark) return preview;
+  const rules = source.match(darkRulesPattern)?.[1]?.trim();
+  return rules ? preview.replace("</head>", `<style>${rules}</style></head>`) : preview;
+}
+
 export function signatureExport(source: string, folder: string) {
   const base = publicImageFolder(folder);
   if (!base) throw new Error("A public HTTPS image folder is required.");
@@ -23,5 +34,6 @@ export function signatureExport(source: string, folder: string) {
   const start = document.indexOf('<table');
   const end = document.lastIndexOf('</table>');
   if (start < 0 || end < start) throw new Error("The signature table is missing.");
-  return { document, snippet: document.slice(start, end + '</table>'.length) };
+  const darkStyle = document.match(darkStylePattern)?.[0] ?? "";
+  return { document, snippet: `${darkStyle}${document.slice(start, end + '</table>'.length)}` };
 }

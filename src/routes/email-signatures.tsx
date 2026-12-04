@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Copy, Download, ExternalLink } from "lucide-react";
 import { Alert, Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input } from "@/index";
-import { emailImageFilenames, githubRawImageFolder, publicImageFolder, signatureExport } from "@/showcase/emailSignatureExport";
+import { emailImageFilenames, githubRawImageFolder, publicImageFolder, signatureExport, signaturePreviewDocument } from "@/showcase/emailSignatureExport";
 import { CodeSnippet } from "@/showcase/ComponentSection";
 import { PageBody, PageHeader, ShowcaseShell } from "@/showcase/ShowcaseShell";
 
@@ -65,7 +65,7 @@ const signatures = [
 
 type Signature = (typeof signatures)[number];
 
-function SignatureCard({ signature, imageFolder }: { signature: Signature; imageFolder: string }) {
+function SignatureCard({ signature, imageFolder, dark }: { signature: Signature; imageFolder: string; dark: boolean }) {
   const [html, setHtml] = useState<string | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -135,11 +135,11 @@ function SignatureCard({ signature, imageFolder }: { signature: Signature; image
       </CardHeader>
       <CardContent>
         <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{signature.description}</p>
-        <div className="mt-6 overflow-x-auto rounded-md border border-border bg-white p-4">
+        <div className="mt-6 overflow-x-auto rounded-md border border-border bg-background p-4">
           <iframe
-            src={signature.file}
+            srcDoc={html ? signaturePreviewDocument(html, dark) : ""}
             title={`${signature.name} email signature preview`}
-            className="w-[760px] max-w-none border-0 bg-white"
+            className="w-[760px] max-w-none border-0 bg-background"
             style={{ height: signature.previewHeight }}
           />
         </div>
@@ -186,6 +186,7 @@ function loadImage(url: string) {
 function EmailSignaturesPage() {
   const [imageFolder, setImageFolder] = useState(githubRawImageFolder);
   const [statuses, setStatuses] = useState<Record<string, ImageStatus>>({});
+  const [dark, setDark] = useState(false);
   const folder = publicImageFolder(imageFolder);
   const checking = Object.values(statuses).includes("checking");
   const allLoaded = emailImageFilenames.every(filename => statuses[filename] === "loaded");
@@ -200,6 +201,15 @@ function EmailSignaturesPage() {
 
   useEffect(() => {
     void checkImages(publicImageFolder(githubRawImageFolder));
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const updateTheme = () => setDark(root.classList.contains("dark"));
+    updateTheme();
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -249,7 +259,7 @@ function EmailSignaturesPage() {
           )}
         </section>
         <div className="mt-10 space-y-10">
-          {signatures.map((signature) => <SignatureCard key={signature.id} signature={signature} imageFolder={imageFolder} />)}
+          {signatures.map((signature) => <SignatureCard key={signature.id} signature={signature} imageFolder={imageFolder} dark={dark} />)}
         </div>
         <section className="mt-12 border-t border-border pt-8">
           <h2 className="type-h3">Add a signature to your email</h2>
@@ -258,7 +268,8 @@ function EmailSignaturesPage() {
             <li>Use only the table snippet in an HTML-aware editor—not the doctype, html, head, or body tags. For Gmail or Outlook’s visual signature editor, use Copy for Gmail / Outlook and paste the rendered signature, not source code.</li>
             <li>Paste the signature into your email client and send a test email to confirm that every image loads for a recipient.</li>
           </ol>
-          <p className="mt-5 text-sm leading-7 text-muted-foreground">The source files live in <code className="rounded-sm bg-muted px-1.5 py-0.5 text-xs text-foreground">public/email-signatures/</code>, with all images in <code className="rounded-sm bg-muted px-1.5 py-0.5 text-xs text-foreground">public/email-assets/</code>.</p>
+          <p className="mt-5 text-sm leading-7 text-muted-foreground">Previews follow the theme toggle. Exported signatures include dark-mode styling for compatible email apps; apps that strip style blocks keep the light design.</p>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">The source files live in <code className="rounded-sm bg-muted px-1.5 py-0.5 text-xs text-foreground">public/email-signatures/</code>, with all images in <code className="rounded-sm bg-muted px-1.5 py-0.5 text-xs text-foreground">public/email-assets/</code>.</p>
         </section>
       </PageBody>
     </ShowcaseShell>
