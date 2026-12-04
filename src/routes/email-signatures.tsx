@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Copy, Download, ExternalLink } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Copy, Download, ExternalLink } from "lucide-react";
 import { Alert, Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input } from "@/index";
 import { emailImageFilenames, githubRawImageFolder, publicImageFolder, signatureExport, signaturePreviewDocument } from "@/showcase/emailSignatureExport";
 import { CodeSnippet } from "@/showcase/ComponentSection";
@@ -267,8 +267,10 @@ function EmailSignaturesPage() {
           description="Helen Bailanis Brown and Hera Stavrinos · Colour lockup, reversed navy, and classic light signatures."
         />
         <details className="mt-8 border-b border-border pb-8">
-          <summary className="w-fit cursor-pointer list-none rounded-sm text-sm font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+          <summary className="flex w-full cursor-pointer list-none items-center justify-end gap-2 rounded-sm text-sm font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
             Public image folder and raw image links
+            <ChevronDown data-chevron="closed" className="size-4 shrink-0 [details[open]_&]:hidden" aria-hidden="true" />
+            <ChevronUp data-chevron="open" className="hidden size-4 shrink-0 [details[open]_&]:block" aria-hidden="true" />
           </summary>
           <div className="mt-6 space-y-4">
           <label htmlFor="image-folder" className="text-sm font-semibold">Image folder used in the signature code</label>
