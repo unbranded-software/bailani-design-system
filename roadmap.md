@@ -20,3 +20,4 @@
 
 - [x] Enrich Overview with contextual typography, editorial quotations, inline styles, and curated icons
 - [x] Enlarge circular checkboxes, fix switch thumb movement, and verify consistent disabled states in both themes
+- [x] Align textarea/select labels, checkbox insets, and switch labels consistently across showcase cards
