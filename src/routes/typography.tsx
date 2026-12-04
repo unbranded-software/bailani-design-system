@@ -18,6 +18,7 @@ const scale = [
   { token: "type-h1", label: "Heading 1", className: "type-h1", text: "Precision in practice" },
   { token: "type-h2", label: "Heading 2", className: "type-h2", text: "Quality at every step" },
   { token: "type-h3", label: "Heading 3", className: "type-h3", text: "Near patient testing" },
+  { token: "type-h4", label: "Heading 4", className: "type-h4", text: "Patient care and wellbeing" },
   { token: "text-lead", label: "Lead paragraph", className: "text-lead leading-7", text: "Trusted technology helps clinicians make informed decisions with confidence." },
   { token: "type-body", label: "Body", className: "type-body", text: "Fast, quality-assured results support timely treatment and a better experience for every patient." },
   { token: "text-caption", label: "Caption", className: "text-caption", text: "Result verified by a registered medical technologist." },
