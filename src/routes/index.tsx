@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, ClipboardCheck, HeartPulse, Microscope, PackageCheck, ShieldCheck, Stethoscope } from "lucide-react";
 import {
-  Accordion, Alert, Avatar, Badge, BrandLogo, Button, buttonVariants, Card,
+  Accordion, Alert, Avatar, Badge, BrandLogo, Breadcrumb, Button, buttonVariants, Card,
   CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Checkbox,
   Input, Progress, Select, Separator, Switch, Tabs, Textarea,
 } from "@/index";
@@ -45,9 +45,10 @@ function OverviewPage() {
                 <Link to="/components" className={cn(buttonVariants({ size: "lg" }), "bg-white text-navy hover:bg-secondary dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90")}>Explore components <ArrowRight /></Link>
                 <Link to="/colors" className={cn(buttonVariants({ variant: "ghost", size: "lg" }), "border border-white/25 text-white hover:bg-white/10 hover:text-white dark:border-primary/40 dark:text-primary dark:hover:bg-primary/10 dark:hover:text-primary")}>View foundations</Link>
               </div>
-              <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3 text-xs font-medium text-white/60">
-                <span>Cinzel + Montserrat</span><span>Light + dark</span><span>Accessible by default</span>
-              </div>
+              <Breadcrumb
+                className="mt-16 [&_span]:text-white/70 [&_svg]:text-white/50 [&_[aria-current=page]]:text-white"
+                items={[{ label: "Bailani" }, { label: "Design System" }, { label: "Overview" }]}
+              />
             </div>
             <Card className="w-full max-w-xl justify-self-center shadow-lg xl:justify-self-end">
               <CardContent className="p-6 sm:p-8">
