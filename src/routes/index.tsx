@@ -72,6 +72,13 @@ function OverviewPage() {
             {foundations.map(({ number, title, text, icon: Icon }) => <Card key={title} className="group transition-colors hover:border-steel"><CardContent className="p-8"><div className="flex items-center justify-between"><span className="font-display text-sm text-steel">{number}</span><Icon className="size-6 text-steel" /></div><h3 className="type-h3 mt-12">{title}</h3><p className="mt-4 text-sm leading-7 text-muted-foreground">{text}</p></CardContent></Card>)}
           </div>
         </section>
+        <section className="px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
+          <div className="mb-6"><h2 className="type-h2">Color pairings</h2><p className="mt-2 text-sm text-muted-foreground">Approved foreground and background combinations for clear, readable communication.</p></div>
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="rounded-lg bg-primary p-8 text-primary-foreground"><p className="eyebrow opacity-75">Primary pairing</p><h3 className="type-h3 mt-4">Trust at the point of care</h3><p className="mt-3 text-sm leading-6 opacity-80">Primary foreground on primary background.</p></div>
+            <div className="rounded-lg bg-secondary p-8 text-secondary-foreground"><p className="eyebrow text-steel">Secondary pairing</p><h3 className="type-h3 mt-4">Improved Patient Experience</h3><p className="mt-3 text-sm leading-6 opacity-80">Secondary foreground on secondary background.</p></div>
+          </div>
+        </section>
       </PageBody>
     </ShowcaseShell>
   );
