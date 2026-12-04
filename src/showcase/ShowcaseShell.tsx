@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Component, LayoutGrid, Menu, Moon, Palette, Shapes, Sun, Type, X } from "lucide-react";
+import { Component, LayoutGrid, Mail, Menu, Moon, Palette, Shapes, Sun, Type, X } from "lucide-react";
 import { BrandLogo, Button, Separator } from "@/index";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +10,7 @@ const navigation = [
   { to: "/typography", label: "Typography", icon: Type },
   { to: "/icons", label: "Iconography", icon: Shapes },
   { to: "/components", label: "Components", icon: Component },
+  { to: "/email-signatures", label: "Email signatures", icon: Mail },
 ] as const;
 
 export function ShowcaseShell({ children }: { children: ReactNode }) {
