@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { Check, Download, Plus, Search } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Check, Download, Plus, Search } from "lucide-react";
 import {
-  Accordion, Alert, Avatar, Badge, BrandLogo, Breadcrumb, Button, Card,
+  Accordion, Alert, Avatar, Badge, BrandLogo, Breadcrumb, Button, buttonVariants, CallToAction, Card,
   CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Checkbox,
   Dialog, Input, Progress, Select, Separator, Skeleton, Switch, Table,
   TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, Tabs, Textarea,
@@ -26,7 +26,7 @@ const componentLinks = [
   ["input", "Input"], ["textarea", "Textarea"], ["select", "Select"], ["checkbox", "Checkbox"],
   ["switch", "Switch"], ["alert", "Alert"], ["tabs", "Tabs"], ["accordion", "Accordion"],
   ["dialog", "Dialog"], ["progress", "Progress"], ["avatar", "Avatar"], ["table", "Table"],
-  ["separator", "Separator"], ["skeleton", "Skeleton"], ["breadcrumb", "Breadcrumb"],
+  ["separator", "Separator"], ["skeleton", "Skeleton"], ["breadcrumb", "Breadcrumb"], ["call-to-action", "Call to action"],
 ] as const;
 
 const practiceOptions = [
@@ -42,7 +42,7 @@ function ComponentsPage() {
   const visibleLinks = useMemo(() => componentLinks.filter(([, label]) => label.toLowerCase().includes(query.toLowerCase())), [query]);
   return (
     <ShowcaseShell><PageBody>
-      <PageHeader eyebrow="Library / 19 patterns" title="Built for confident care." description="Every starter component is live, theme-aware, and composed from Bailani tokens. Try the controls, inspect their states, and copy a usage example." />
+      <PageHeader eyebrow="Library / 20 patterns" title="Built for confident care." description="Every starter component is live, theme-aware, and composed from Bailani tokens. Try the controls, inspect their states, and copy a usage example." />
       <div className="mt-10 grid items-start gap-10 xl:grid-cols-[220px_minmax(0,1fr)]">
         <aside className="top-8 z-10 rounded-lg border border-border bg-card p-4 xl:sticky">
           <Input type="search" aria-label="Search components" placeholder="Find a component" value={query} onChange={(event) => setQuery(event.target.value)} size="sm" />
@@ -142,6 +142,16 @@ function ComponentsPage() {
             <Specimen label="Practice record path" className="min-h-32 [&>div]:justify-start"><Breadcrumb items={[{ label: "Practices", href: "#practices" }, { label: "Arcadia Clinic", href: "#arcadia" }, { label: "Result BMT-1048" }]} /></Specimen>
           </ComponentSection>
 
+          <ComponentSection id="call-to-action" title="Call to action" description="A focused invitation with a clear next step. Use a secondary band for emphasis or an outlined section for a quieter transition." code={`<CallToAction eyebrow="Bring clarity to care" title="Confidence without distraction" actions={<Link to="/colors" className={buttonVariants()}>Explore colour foundations</Link>}>\n  <p>Discover the colour foundations that keep results clear and the next step visible.</p>\n</CallToAction>`}>
+            <div className="space-y-8">
+              <CallToAction eyebrow="Bring clarity to care" title="Confidence without distraction" actions={<><Link to="/colors" className={buttonVariants()}>Explore colour foundations <ArrowRight aria-hidden="true" /></Link><Link to="/components" className={buttonVariants({ variant: "outline" })}>View components</Link></>}>
+                <p>Make the important information easy to recognise. Discover the colour foundations that keep results clear, supporting notes quiet, and the next step visible.</p>
+              </CallToAction>
+              <CallToAction variant="outline" size="compact" eyebrow="A shared clinical language" title="Make every word count" actions={<><Link to="/typography" className={buttonVariants()}>Explore typography <ArrowRight aria-hidden="true" /></Link><Link to="/icons" className={buttonVariants({ variant: "outline" })}>View iconography</Link></>}>
+                <p>Give headings, results, and supporting notes a consistent voice, with familiar symbols that help the practice team find their way.</p>
+              </CallToAction>
+            </div>
+          </ComponentSection>
 
         </div>
       </div>

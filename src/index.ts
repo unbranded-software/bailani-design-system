@@ -31,6 +31,8 @@ export { Progress } from "./components/ui/Progress";
 export type { ProgressProps } from "./components/ui/Progress";
 export { Avatar } from "./components/ui/Avatar";
 export type { AvatarProps } from "./components/ui/Avatar";
+export { CallToAction } from "./components/ui/CallToAction";
+export type { CallToActionProps } from "./components/ui/CallToAction";
 export { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from "./components/ui/Table";
 export type { TableProps, TableHeaderProps, TableBodyProps, TableRowProps, TableHeadProps, TableCellProps, TableCaptionProps } from "./components/ui/Table";
 export { Separator } from "./components/ui/Separator";

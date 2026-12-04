@@ -971,6 +971,28 @@
       ]
     },
     {
+      "name": "CallToAction",
+      "file": "src/components/ui/CallToAction",
+      "import_path": "",
+      "props": [
+        { "name": "title", "type": "ReactNode", "required": true },
+        { "name": "eyebrow", "type": "ReactNode" },
+        { "name": "children", "type": "ReactNode" },
+        { "name": "actions", "type": "ReactNode", "required": true },
+        { "name": "variant", "type": "enum", "values": ["secondary", "outline"], "default": "secondary" },
+        { "name": "size", "type": "enum", "values": ["compact", "comfortable"], "default": "comfortable" }
+      ],
+      "usage": "Use a full-width call-to-action band at a meaningful transition to invite the reader to a clear next step. Supply one primary action and, when needed, one quieter secondary action.",
+      "examples": [
+        { "label": "Explore colour foundations", "code": "<CallToAction eyebrow=\"Bring clarity to care\" title=\"Confidence without distraction\" actions={<a href=\"/colors\" className={buttonVariants()}>Explore colour foundations</a>}><p>Keep results clear and the next step visible.</p></CallToAction>" }
+      ],
+      "antipatterns": [
+        "Do not wrap the band inside a card or make the whole section clickable.",
+        "Do not supply multiple competing primary actions or links without a real destination.",
+        "Do not hardcode theme colours or use generic action labels such as Click here."
+      ]
+    },
+    {
       "name": "Avatar",
       "file": "src/components/ui/Avatar",
       "import_path": "",
