@@ -38,8 +38,8 @@ function OverviewPage() {
               <h1 className="type-display mt-6 max-w-4xl">Precision,<br />made visible.</h1>
               <p className="mt-8 max-w-xl text-base leading-8 text-white/75">A calm, rigorous design system for medical technology—built to make complex information clear and every interaction feel assured.</p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <Link to="/components" className={cn(buttonVariants({ size: "lg" }), "bg-white text-navy hover:bg-secondary")}>Explore components <ArrowRight /></Link>
-                <Link to="/colors" className={cn(buttonVariants({ variant: "ghost", size: "lg" }), "border border-white/25 text-white hover:bg-white/10 hover:text-white")}>View foundations</Link>
+                <Link to="/components" className={cn(buttonVariants({ size: "lg" }), "bg-white text-navy hover:bg-secondary dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90")}>Explore components <ArrowRight /></Link>
+                <Link to="/colors" className={cn(buttonVariants({ variant: "ghost", size: "lg" }), "border border-white/25 text-white hover:bg-white/10 hover:text-white dark:border-primary/40 dark:text-primary dark:hover:bg-primary/10 dark:hover:text-primary")}>View foundations</Link>
               </div>
               <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3 text-xs font-medium text-white/60">
                 <span>Cinzel + Montserrat</span><span>Light + dark</span><span>Accessible by default</span>
