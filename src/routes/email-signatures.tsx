@@ -21,20 +21,44 @@ export const Route = createFileRoute("/email-signatures")({
 
 const signatures = [
   {
+    id: "helen-brand-lockup",
+    name: "Helen Bailanis Brown",
+    role: "Founder",
+    design: "Colour lockup",
+    file: "/email-signatures/helen-bailanis-brown-brand-lockup.html",
+    filename: "helen-bailanis-brown-brand-lockup.html",
+    previewHeight: 430,
+    description: "A spacious colour logo lockup with the complete tagline, followed by Helen’s portrait, registration, qualifications, and operations expertise.",
+  },
+  {
+    id: "hera-reversed-navy",
+    name: "Hera Stavrinos",
+    role: "Director Regulatory, Compliance and Quality · COO",
+    design: "Reversed navy",
+    file: "/email-signatures/hera-stavrinos-reversed-navy.html",
+    filename: "hera-stavrinos-reversed-navy.html",
+    previewHeight: 440,
+    description: "The white logo and tagline reversed on Deep Navy Blue, with Hera’s regulatory, compliance, accreditation, and quality credentials.",
+  },
+  {
     id: "helen",
     name: "Helen Bailanis Brown",
     role: "Founder",
+    design: "Classic light",
     file: "/email-signatures/helen-bailanis-brown.html",
     filename: "helen-bailanis-brown.html",
-    description: "Founder signature with HPCSA registration, independent practice number, qualifications, and operations expertise.",
+    previewHeight: 390,
+    description: "The original founder signature, now with a full-width logo footer that gives the symbol, wordmark, and tagline enough room.",
   },
   {
     id: "hera",
     name: "Hera Stavrinos",
     role: "Director Regulatory, Compliance and Quality · COO",
+    design: "Classic light",
     file: "/email-signatures/hera-stavrinos.html",
     filename: "hera-stavrinos.html",
-    description: "Leadership signature covering regulatory compliance, accreditation, quality standards, and laboratory operations.",
+    previewHeight: 370,
+    description: "The original leadership signature, now with an uncrowded logo footer and the complete regulatory and quality details.",
   },
 ] as const;
 
@@ -88,7 +112,7 @@ function SignatureCard({ signature }: { signature: Signature }) {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <CardTitle>{signature.name}</CardTitle>
-            <Badge variant="info">HTML signature</Badge>
+            <Badge variant="info">{signature.design}</Badge>
           </div>
           <CardDescription className="mt-2">{signature.role}</CardDescription>
         </div>
@@ -99,7 +123,8 @@ function SignatureCard({ signature }: { signature: Signature }) {
           <iframe
             src={signature.file}
             title={`${signature.name} email signature preview`}
-            className="h-[300px] w-[760px] max-w-none border-0 bg-white"
+            className="w-[760px] max-w-none border-0 bg-white"
+            style={{ height: signature.previewHeight }}
           />
         </div>
         <div className="mt-5 flex flex-wrap gap-3">
@@ -129,7 +154,7 @@ function EmailSignaturesPage() {
         <PageHeader
           eyebrow="Brand applications / Email"
           title="A consistent sign-off."
-          description="Two production-ready signatures combine the supplied portraits and original Bailani symbol with compact, email-client-friendly table layouts. Preview each one, copy its HTML, or download the source file."
+          description="Four production-ready signatures combine the supplied portraits and original Bailani artwork with email-client-friendly table layouts. Choose a colour lockup, reversed navy, or classic light design, then copy or download its full HTML."
         />
         <Alert title="Copy or download from the published site" className="mt-8">
           The buttons generate absolute image URLs from the current site address. Use them after publishing so recipients can load the portraits and logo; the same images are stored in public/email-assets/ for GitHub.
